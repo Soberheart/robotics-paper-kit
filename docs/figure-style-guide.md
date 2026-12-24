@@ -1,6 +1,6 @@
 # 机器人论文 Matplotlib 绘图规范与检查清单
 
-最后更新：2026-12-24　|　配套代码：[`style_setup.py`](../style_setup.py)、[`schematic.py`](../schematic.py)、[`figcheck.py`](../figcheck.py)、[`examples/`](../examples)
+最后更新：2026-12-24　|　配套代码：[`style_setup.py`](../style_setup.py)、[`schematic.py`](../schematic.py)、[`figcheck.py`](../figcheck.py)、[`examples/`](../examples)　|　参考图库：[`refs/`](../refs)
 
 ## 速查卡
 
@@ -539,7 +539,7 @@ python figcheck.py --widths 3.487,7.140 figs/*.pdf paper.pdf   # 宽度 + 字体
 - 每张参考图只提 1–2 条可迁移语法，提不出来就不归档。
 - 可以学的四样：构图（主角位置、阅读顺序）、层级（谁上色、谁变灰）、图型映射（什么数据关系用什么图）、标注逻辑（在哪直标、标什么）。
 - 不照搬的四样：具体插画、渲染视角与构图、图标、成套的配色与字体搭配。
-- 公开仓库里只放归档表和链接，不放别人论文的图片文件。
+- 公开仓库里只放许可允许再分发的原图（如 CC BY），并写明作者、出处、许可和改动；许可不允许的只放链接。
 
 ### 5.2 压进紧凑双栏的取舍
 
@@ -633,7 +633,7 @@ python figcheck.py --widths 3.487,7.140 figs/*.pdf paper.pdf   # 宽度 + 字体
 | [FACTR](https://arxiv.org/html/2502.17432) Fig. 1 与注意力分析图 | 头图；曲线 + 条带 | 力反馈遥操作加策略泛化；策略何时从看图转向看力 | 头图左半一张系统大图、右半任务网格，“实线 = 力、虚线 = 运动”的箭头图例只定义一次。分析图里基线与本文并排两个容器，本文标题加粗，关键帧用粗边框并用同色箭头连到曲线上的交叉点 |
 | [3D-ViTac](https://arxiv.org/html/2410.24091) Fig. 1、Fig. 3、Fig. 4 | 头图；框图；条带 | 触觉信号长什么样、怎么与视觉融合、用在哪 | 每张任务照片角上贴同一时刻的触觉读数小图，全图同一色图；框图里容器底色分模态，罗马数字把照片里的传感器、2D 信号、3D 点一一对应，大括号表示融合；条带里用虚线圈标目标位置，局部放大图用虚线框加引线 |
 
-这些图里不照搬的部分：具体的机器人照片与渲染视角、手绘图标和吉祥物、成套的配色与字体搭配。
+这些图里不照搬的部分：具体的机器人照片与渲染视角、手绘图标和吉祥物、成套的配色与字体搭配。原图的存放：OpenVLA、Octo、HIL-SERL、Adaptive Compliance Policy、FACTR、3D-ViTac 这 6 篇在 arXiv 上以 CC BY 4.0 发布，表中对应的 12 张原图按图型放在仓库的 refs/ 目录，作者、出处和许可见 refs/README.md。UMI 和 π0 用的是 arXiv 非独占分发许可，没有授予第三方再分发的权利，仓库里只给链接。
 
 ### 7.2 头图的画法
 
@@ -753,7 +753,7 @@ S.save(fig, "figs/fig2_pipeline.pdf", strict=True, min_pt=6.0)
 - [CVPR author kit](https://github.com/cvpr-org/author-kit)（commit 7f4a6a1，2026-11-27）：编译实测栏宽和版心宽。
 - [Fonts in Matplotlib](https://matplotlib.org/stable/users/explain/text/fonts.html)：Type 1、Type 3、TrueType 三类字体与子集化。
 
-第 7.1 节的参考图来自 8 篇论文的 arXiv HTML 版（链接在该节表格里），每张都打开原图看过。
+第 7.1 节的参考图来自 8 篇论文的 arXiv HTML 版（链接在该节表格里），每张都打开原图看过。各篇的许可于 2026-12-24 取自 arXiv 摘要页。
 
 本文档里实跑验证过的内容（Python 3.13、Matplotlib 3.11.2）：
 
