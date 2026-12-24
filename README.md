@@ -2,6 +2,16 @@
 
 机器人论文的 Matplotlib 绘图规范、统一样式、示意图积木和出图体检脚本，跨课题、跨会议复用。
 
+> **参考范围限定**：本仓库的视觉语法、图型拆解与 [`refs/`](refs) 参考图库，**只参考北美机器人与具身智能头部课题组及共创机构**发表在 RSS、CoRL、IJRR、*Science Robotics*、IEEE T-RO、ICRA 的代表作。重点对标课题组：
+>
+> - **Stanford（斯坦福）**：IRIS Lab（Chelsea Finn）、REAL Lab（Shuran Song）、ILIAD Lab（Dorsa Sadigh）、IPRL（Jeannette Bohg）、SVL / PAIR（Fei-Fei Li、Jiajun Wu、C. Karen Liu、Marco Pavone）
+> - **UC Berkeley（伯克利 BAIR）**：RAIL Lab（Sergey Levine）、RLL（Pieter Abbeel）、AUTOLab（Ken Goldberg）、Malik / Darrell / Hybrid Robotics（Koushil Sreenath）
+> - **CMU（卡内基梅隆 RI）**：Pathak Lab（Deepak Pathak）、R-Pad Lab（David Held）、IAM Lab（Oliver Kroemer）、LeCAR / AirLab（Guanya Shi、Sebastian Scherer、Katerina Fragkiadaki、Ruslan Salakhutdinov）
+> - **MIT（麻省理工 CSAIL）**：Robot Locomotion Group（Russ Tedrake）、Improbable AI Lab（Pulkit Agrawal）、LIS（Leslie Kaelbling、Tomás Lozano-Pérez）、MCube / GelSight（Alberto Rodriguez、Edward Adelson）
+> - **Princeton / Columbia / Cornell / UPenn / NYU**：Princeton IRoM Lab（Anirudha Majumdar）、Columbia Manipulation & CAIR（Yunzhu Li、Matei Ciocarlie）、Cornell EmPRISE & PoET（Tapomayukh Bhattacharjee、Sanjiban Choudhury）、UPenn GRASP Lab（Vijay Kumar、Kostas Daniilidis、Dinesh Jayaraman）、NYU CILVR（Lerrel Pinto）
+> - **UW / UT Austin / UCSD / GaTech / Toronto & Mila**：UW RSE & WEIRD Lab（Dieter Fox、Siddhartha Srinivasa、Abhishek Gupta）、UT Austin RPL（Yuke Zhu、Roberto Martín-Martín、Peter Stone）、UCSD Su Lab（Hao Su、Xiaolong Wang）、Georgia Tech（Danfei Xu、Sehoon Ha）、U of Toronto & Mila（Animesh Garg、Florian Shkurti、Liam Paull）
+> - **北美旗舰具身研究机构（与上述高校课题组深度联署）**：Physical Intelligence（π）、TRI（Toyota Research Institute）、Google DeepMind Robotics、NVIDIA Seattle Robotics Lab / GEAR、RAI Institute
+
 五个模板覆盖论文里常用的 9 类图。所有照片位都是灰色占位，数据都是示例，不是实验结果。
 
 **头图（Teaser）**：照片 → 机理线稿 → 反差曲线，三段小标题连成一句话。[`examples/demo_teaser.py`](examples/demo_teaser.py)
