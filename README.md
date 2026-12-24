@@ -1,19 +1,39 @@
 # robotics-paper-kit
 
-机器人论文的 Matplotlib 绘图规范、统一样式和出图体检脚本，跨课题、跨会议复用。
+机器人论文的 Matplotlib 绘图规范、统一样式、示意图积木和出图体检脚本，跨课题、跨会议复用。
 
-![样式示例](examples/demo_gallery.png)
+五个模板覆盖论文里常用的 9 类图。所有照片位都是灰色占位，数据都是示例，不是实验结果。
 
-*样式示例（通栏 7.14 in）：哑铃图、阶梯柱加个体点、响应曲线、帕累托散点。数据由固定随机种子生成，不是实验结果。*
+**头图（Teaser）**：照片 → 机理线稿 → 反差曲线，三段小标题连成一句话。[`examples/demo_teaser.py`](examples/demo_teaser.py)
+
+![头图示例](examples/demo_teaser.png)
+
+**系统框图**：只有本文新增的通路上色，连线上写信号和频率，反馈回路沿底边绕回。[`examples/demo_pipeline.py`](examples/demo_pipeline.py)
+
+![框图示例](examples/demo_pipeline.png)
+
+**关键帧条带**：两行同一组时刻，每一帧悬在力曲线对应时刻的正上方。[`examples/demo_filmstrip.py`](examples/demo_filmstrip.py)
+
+![条带示例](examples/demo_filmstrip.png)
+
+**胜负矩阵与失败模式**：符号同时变形状和颜色；失败用水平堆叠条，写出失败数和总试次。[`examples/demo_diagnostics.py`](examples/demo_diagnostics.py)
+
+![诊断图示例](examples/demo_diagnostics.png)
+
+**数据图**：哑铃图、阶梯柱加个体点、响应曲线、帕累托散点。[`examples/demo_gallery.py`](examples/demo_gallery.py)
+
+![数据图示例](examples/demo_gallery.png)
 
 ## 内容
 
 | 文件 | 作用 |
 | --- | --- |
-| [`docs/figure-style-guide.md`](docs/figure-style-guide.md) | 《机器人论文 Matplotlib 绘图规范与检查清单》：9 类图型决策矩阵、视觉语法、1:1 尺寸与字号、导出 QA、版面压缩取舍、投前检查清单 |
+| [`docs/figure-style-guide.md`](docs/figure-style-guide.md) | 《机器人论文 Matplotlib 绘图规范与检查清单》：9 类图型决策矩阵、视觉语法、1:1 尺寸与字号、导出 QA、版面压缩取舍、投前检查清单，以及头图、框图、条带的画法和 8 篇论文的参考图观察 |
 | [`style_setup.py`](style_setup.py) | rcParams 模板、色板、1:1 `figsize`、面板字母、直接标注、固定边距等辅助函数 |
+| [`schematic.py`](schematic.py) | 非数据图的积木：英寸画布、圆角方框、容器、箭头与折线回路、token 药丸、编号圆标、图像位、圈注 |
 | [`figcheck.py`](figcheck.py) | 导出前查文字越界、重叠、字号过小、缺字；导出后查页面宽度、Type 3 字体、位图分辨率 |
-| [`examples/demo_gallery.py`](examples/demo_gallery.py) | 四种统计图型的最小示例，生成上面的示例图 |
+| [`examples/`](examples) | 上面五张图的脚本和输出 |
+| [`refs/`](refs) | 参考图库：6 篇论文的 12 张原图（CC BY 4.0），按图型存放，附可借鉴的语法和出处 |
 
 ## 用法
 
@@ -23,7 +43,7 @@
    \typeout{columnwidth=\the\columnwidth, textwidth=\the\textwidth}
    ```
 
-2. 绘图脚本开头载入样式，结尾用 `S.save` 导出：
+2. 数据图：脚本开头载入样式，结尾用 `S.save` 导出。
 
    ```python
    import matplotlib.pyplot as plt
@@ -40,13 +60,28 @@
    S.save(fig, "figs/fig3_force_curve.pdf", strict=True)  # 先体检，有问题就不出图
    ```
 
-3. LaTeX 里按 1:1 引入，不再缩放：
+3. 头图、框图、条带：在英寸画布上用积木搭，坐标单位就是印刷英寸。
+
+   ```python
+   import schematic as D
+
+   fig = plt.figure(figsize=S.figsize("text", 2.3))
+   ax = D.canvas(fig)
+   D.container(ax, 1.2, 0.2, 3.2, 2.0, title="Policy · 10 Hz")
+   enc = D.box(ax, 1.3, 0.4, 0.8, 0.34, "Force encoder", role="new")   # 本文新增的模块
+   trunk = D.box(ax, 2.9, 0.3, 0.7, 1.7, "Transformer\nbackbone")
+   D.arrow(ax, enc["r"], (2.9, 0.57), color=S.C["ours"])
+   D.image_slot(ax, 0.1, 1.4, 0.9, 0.6, image=photo, caption="RGB image", tag="30 Hz")
+   S.save(fig, "figs/fig2_pipeline.pdf", strict=True, min_pt=6.0)
+   ```
+
+4. LaTeX 里按 1:1 引入，不再缩放：
 
    ```latex
    \includegraphics[width=\columnwidth]{figs/fig3_force_curve.pdf}
    ```
 
-4. 投稿前检查所有图和整篇论文：
+5. 投稿前检查所有图和整篇论文：
 
    ```bash
    python figcheck.py --widths 3.487,7.140 figs/*.pdf paper.pdf
@@ -66,3 +101,4 @@
 - 版面宽度不写死在某个会议上。`S.PRESETS` 里的三档只是起点，以模板实测为准。
 - 规范里哪些数值核实过、哪些没有，见文档末尾的“来源与核实说明”。
 - 色板：本文 `#004488`、对照 `#D55E00`、强调 `#DDAA33`，其余灰阶；颜色、线型、标记同步变化，黑白打印下仍可区分。
+- 参考别人的图只学构图、层级和标注逻辑。[`refs/`](refs) 里只收录以 CC BY 4.0 发布的论文原图，并写明作者、出处和许可；许可不允许再分发的只给链接。
