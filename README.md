@@ -12,7 +12,19 @@
 > - **UW / UT Austin / UCSD / GaTech / Toronto & Mila**：UW RSE & WEIRD Lab（Dieter Fox、Siddhartha Srinivasa、Abhishek Gupta）、UT Austin RPL（Yuke Zhu、Roberto Martín-Martín、Peter Stone）、UCSD Su Lab（Hao Su、Xiaolong Wang）、Georgia Tech（Danfei Xu、Sehoon Ha）、U of Toronto & Mila（Animesh Garg、Florian Shkurti、Liam Paull）
 > - **北美旗舰具身研究机构（与上述高校课题组深度联署）**：Physical Intelligence（π）、TRI（Toyota Research Institute）、Google DeepMind Robotics、NVIDIA Seattle Robotics Lab / GEAR、RAI Institute
 
-五个模板覆盖论文里常用的 9 类图。所有照片位都是灰色占位，数据都是示例，不是实验结果。
+八个模板覆盖论文里常用的 10 类图（含 3 套 2026 Bento 全景 Overview 骨架）。所有照片位都是灰色占位，数据都是示例，不是实验结果。
+
+**2026 Bento 全景 Overview · 骨架 A（三栏仪表盘）**：`01 数据规模 → 02 核心网关 → 03 真坐标轴微柱与交付`，一页讲全。[`examples/demo_bento_triad.py`](examples/demo_bento_triad.py)
+
+![Bento 骨架 A 示例](examples/demo_bento_triad.png)
+
+**2026 Bento 全景 Overview · 骨架 B（多本体 Dock + 燕尾核心卡）**：顶栏多本体缩略 Dock + 中央燕尾进度条与代码药丸 + 底栏三联证据微卡。[`examples/demo_bento_dock.py`](examples/demo_bento_dock.py)
+
+![Bento 骨架 B 示例](examples/demo_bento_dock.png)
+
+**2026 Bento 全景 Overview · 骨架 C（中央真机主场 + 左右量化微柱）**：中间洁净真机照配双胶囊，左右四联效率/成功率微柱，底栏零样本任务带。[`examples/demo_bento_hero.py`](examples/demo_bento_hero.py)
+
+![Bento 骨架 C 示例](examples/demo_bento_hero.png)
 
 **头图（Teaser）**：照片 → 机理线稿 → 反差曲线，三段小标题连成一句话。[`examples/demo_teaser.py`](examples/demo_teaser.py)
 
@@ -38,12 +50,12 @@
 
 | 文件 | 作用 |
 | --- | --- |
-| [`docs/figure-style-guide.md`](docs/figure-style-guide.md) | 《机器人论文 Matplotlib 绘图规范与检查清单》：9 类图型决策矩阵、视觉语法、1:1 尺寸与字号、导出 QA、版面压缩取舍、投前检查清单，以及头图、框图、条带的画法和 8 篇论文的参考图观察 |
+| [`docs/figure-style-guide.md`](docs/figure-style-guide.md) | 《机器人论文 Matplotlib 绘图规范与检查清单》：10 类图型决策矩阵、视觉语法、1:1 尺寸与字号、导出 QA、版面压缩取舍、投前检查清单，以及 2026 Bento 全景 Overview、头图、框图、条带的画法和北美大组参考图观察 |
 | [`style_setup.py`](style_setup.py) | rcParams 模板、色板、1:1 `figsize`、面板字母、直接标注、固定边距等辅助函数 |
-| [`schematic.py`](schematic.py) | 非数据图的积木：英寸画布、圆角方框、容器、箭头与折线回路、token 药丸、编号圆标、图像位、圈注 |
+| [`schematic.py`](schematic.py) | 非数据图与 Bento 积木：英寸画布、Bento 卡片、胶囊徽章、燕尾阶段条、多本体 Dock、圆角方框、容器、箭头与折线回路、token 药丸、编号圆标、图像位、圈注 |
 | [`figcheck.py`](figcheck.py) | 导出前查文字越界、重叠、字号过小、缺字；导出后查页面宽度、Type 3 字体、位图分辨率 |
-| [`examples/`](examples) | 上面五张图的脚本和输出 |
-| [`refs/`](refs) | 参考图库：6 篇论文的 12 张原图（CC BY 4.0），按图型存放，附可借鉴的语法和出处 |
+| [`examples/`](examples) | 上面八张图的脚本和输出 |
+| [`refs/`](refs) | 参考图库：11 篇北美大组论文的 18 张原图（CC BY 4.0，含 `refs/bento/`），按图型存放，附可借鉴的语法和出处 |
 
 ## 用法
 

@@ -18,13 +18,13 @@
 from __future__ import annotations
 
 import numpy as np
-from matplotlib.patches import BoxStyle, Circle, FancyArrowPatch, FancyBboxPatch, Rectangle
+from matplotlib.patches import BoxStyle, Circle, FancyArrowPatch, FancyBboxPatch, Polygon, Rectangle
 
 import style_setup as S
 
 # 容器和方框的浅底色：对应色与白色按 15% : 85% 混合
 TINT = {"ours": "#D9E3EE", "base": "#F9E7D9", "third": "#D9F0EE",
-        "accent": "#FAF2E0", "gray": "#F2F2F2", "white": "#FFFFFF"}
+        "accent": "#FAF2E0", "gray": "#F2F2F2", "card": "#F6F7F9", "white": "#FFFFFF"}
 
 # 方框的五种角色。全图只有 "new" 是高饱和的：它是本文新增或替换的模块
 ROLES = {
@@ -174,3 +174,93 @@ def callout(ax, x, y, w, h, color=None, lw=1.5, zorder=8):
     """在图像上圈出关键区域的方框。同一组对比图里，各图圈同一个位置。"""
     ax.add_patch(Rectangle((x, y), w, h, fc="none", ec=color or S.C["accent"], lw=lw, zorder=zorder))
     return _anchors(x, y, w, h)
+
+
+def bento_card(ax, x, y, w, h, title=None, step=None, accent_bar=False,
+               tint="card", ec="#DFE3E8", lw=0.6, radius=0.07, note=None, zorder=0):
+    """2026 Bento 浅底细边卡片。支持编号徽章 step（如 "01"）或左侧主色竖杠 accent_bar。"""
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle=BoxStyle("Round", pad=0, rounding_size=radius),
+                                fc=TINT[tint], ec=ec, lw=lw, zorder=zorder))
+    tx = x + 0.08
+    ty = y + h - 0.125
+    if step:
+        sw, sh = 0.22, 0.15
+        ax.add_patch(FancyBboxPatch((x + 0.07, ty - sh / 2), sw, sh,
+                                    boxstyle=BoxStyle("Round", pad=0, rounding_size=0.04),
+                                    fc=S.C["ours"], ec="none", zorder=zorder + 1))
+        ax.text(x + 0.07 + sw / 2, ty, str(step), ha="center", va="center",
+                fontsize=S.FS["annot"], fontweight="bold", color="#FFFFFF", zorder=zorder + 2)
+        tx = x + 0.07 + sw + 0.06
+    elif accent_bar:
+        ax.add_patch(FancyBboxPatch((x + 0.07, ty - 0.065), 0.032, 0.13,
+                                    boxstyle=BoxStyle("Round", pad=0, rounding_size=0.014),
+                                    fc=S.C["ours"], ec="none", zorder=zorder + 1))
+        tx = x + 0.14
+    if title:
+        ax.text(tx, ty, title, ha="left", va="center", fontsize=S.FS["annot"],
+                fontweight="bold", color=S.C["ink"], zorder=zorder + 2)
+    if note:
+        ax.text(x + w - 0.08, ty, note, ha="right", va="center", fontsize=6.5,
+                color=S.TEXT["gray_mid"], zorder=zorder + 2)
+    return _anchors(x, y, w, h)
+
+
+def pill_tag(ax, x, y, text, role="ours", w=None, h=0.17, fontsize=None, weight="bold", zorder=5):
+    """圆角胶囊徽章（用于 KPI、倍率增益、状态标签或 API 药丸），纵向以 y 为中心。"""
+    styles = {
+        "ours": dict(fc=S.C["ours"], ec="none", tc="#FFFFFF"),
+        "ink": dict(fc=S.C["ink"], ec="none", tc="#FFFFFF"),
+        "soft": dict(fc=TINT["ours"], ec=S.C["ours"], tc=S.TEXT["ours"]),
+        "code": dict(fc="#FFFFFF", ec=S.C["gray_light"], tc=S.C["ink"]),
+        "muted": dict(fc="#EAECEF", ec="none", tc=S.C["gray_dark"]),
+    }
+    st = styles[role]
+    fs = fontsize or S.FS["annot"]
+    if w is None:
+        w = max(0.32, 0.056 * len(text) * (fs / 7.0) + 0.14)
+    ax.add_patch(FancyBboxPatch((x, y - h / 2), w, h,
+                                boxstyle=BoxStyle("Round", pad=0, rounding_size=h / 2),
+                                fc=st["fc"], ec=st["ec"], lw=0.6, zorder=zorder))
+    ax.text(x + w / 2, y, text, ha="center", va="center", fontsize=fs,
+            fontweight=weight, color=st["tc"],
+            family="monospace" if role == "code" else None, zorder=zorder + 1)
+    return _anchors(x, y - h / 2, w, h)
+
+
+def stage_chevrons(ax, x, y, w, h, labels, active=1, gap=0.03, tip=0.08, zorder=4):
+    """横向互锁燕尾阶段条（如 Pre-train > Consolidate > Post-train），active 项用主色高亮。"""
+    n = len(labels)
+    seg_w = (w - gap * (n - 1)) / n
+    anchors = []
+    for i, label in enumerate(labels):
+        x0 = x + i * (seg_w + gap)
+        x1 = x0 + seg_w
+        if i == 0:
+            pts = [(x0, y), (x1 - tip, y), (x1, y + h / 2), (x1 - tip, y + h), (x0, y + h)]
+            cx = x0 + (seg_w - tip * 0.4) / 2
+        else:
+            pts = [(x0, y), (x1 - tip, y), (x1, y + h / 2), (x1 - tip, y + h),
+                   (x0, y + h), (x0 + tip, y + h / 2)]
+            cx = x0 + (seg_w + tip * 0.2) / 2
+        is_act = (i == active)
+        fc = S.C["ours"] if is_act else "#4A4E54"
+        ax.add_patch(Polygon(pts, closed=True, fc=fc, ec="none", zorder=zorder))
+        ax.text(cx, y + h / 2, label, ha="center", va="center", fontsize=S.FS["annot"],
+                fontweight="bold" if is_act else "regular", color="#FFFFFF", zorder=zorder + 1)
+        anchors.append(_anchors(x0, y, seg_w, h))
+    return anchors
+
+
+def dock_strip(ax, x, y, w, h, tags, title=None, note=None, pad_x=0.07, gap=0.05, zorder=1):
+    """多本体 / 多任务缩略图坞站条带（顶栏或底栏），等宽排列多个紧凑图像位。"""
+    bento_card(ax, x, y, w, h, title=title, note=note, tint="card", zorder=zorder)
+    top_reserve = 0.23 if title else 0.06
+    iy = y + 0.06
+    ih = h - top_reserve - 0.06
+    n = len(tags)
+    iw = (w - 2 * pad_x - gap * (n - 1)) / n
+    slots = []
+    for i, t in enumerate(tags):
+        ix = x + pad_x + i * (iw + gap)
+        slots.append(image_slot(ax, ix, iy, iw, ih, tag=t, placeholder="", zorder=zorder + 2))
+    return slots

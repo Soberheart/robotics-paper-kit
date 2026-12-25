@@ -1,6 +1,6 @@
 # 机器人论文 Matplotlib 绘图规范与检查清单
 
-最后更新：2026-12-24　|　配套代码：[`style_setup.py`](../style_setup.py)、[`schematic.py`](../schematic.py)、[`figcheck.py`](../figcheck.py)、[`examples/`](../examples)　|　参考图库：[`refs/`](../refs)
+最后更新：2026-12-25　|　配套代码：[`style_setup.py`](../style_setup.py)、[`schematic.py`](../schematic.py)、[`figcheck.py`](../figcheck.py)、[`examples/`](../examples)　|　参考图库：[`refs/`](../refs)
 
 ## 速查卡
 
@@ -31,6 +31,7 @@
 | 图型 | 论证目标与数据关系 | 推荐栏宽（高度单位 in） | 视觉主角 | 最常见误用 |
 | --- | --- | --- | --- | --- |
 | 头图 / Teaser | “一眼看懂核心能力、真机挑战或反直觉冲突”。1 个场景 × 2 种结果，或 1 个能力 × 3–4 个代表任务；冲突型头图配 1 个关键数字 | 双栏版式：第 1 页右栏顶，单栏宽，高 2.0–2.8；并排 ≥ 3 个场景才通栏，高 ≤ 2.4。单栏宽版：通栏，高 ≤ 2.2 | 唯一一处差异或能力（同一视角下的失败 vs 成功），只框或箭头标这一处 | 把 pipeline 塞进头图；面板 > 4 个；看完说不出一句断言；两侧图像的视角、裁切或色标不一致；放最好看的一次试验却不注明 |
+| 全景 Bento Overview（2026 首页一图流） | “一页看穿数据规模、核心机制、量化收益与跨本体泛化”。适合技术报告、大系统论文或宽版首页 Fig. 1 | 通栏顶部，高 2.5–3.0（单栏放不下） | 单一高饱和主色点亮的本文核心卡/微柱，配合 01/02/03 徽章或色条竖杠引导扫视 | 画成无主次的九宫格海报；卡片用 1 pt 粗黑框；高饱和色 > 1 个；手画假柱子而不调用真坐标轴；塞进未经正文核对的数字 |
 | 系统架构 / 算法 Pipeline 与软硬件闭环框图 | “数据从哪来、经过哪几步、在哪闭环，本文改了哪一块”。流程与因果结构，非数值 | 通栏顶部，高 1.8–2.6；模块 ≤ 5 个可单栏纵排，高 2.6–3.2 | 本文新增或替换的模块（全图唯一上色），加上闭环的那条反馈箭头 | 每个方框一种颜色；箭头交叉；连线不标信号内容和频率（如 30 Hz 图像、1 kHz 力控）；框内堆超参数；在 PPT 画大图再缩放，字号掉到 7 pt 以下 |
 | 真机 / 仿真关键帧条带（Filmstrip / Rollout） | “过程怎样随时间展开，关键事件在哪一帧”。时间有序的 4–6 帧 × 1–3 行（方法或条件），可下挂同一时间轴的力曲线、差分图或热力图 | 通栏，每帧宽 1.1–1.7，总高 = 行数 × 帧高 + 曲线 0.8–1.0；单栏最多 3 帧 | 发生接触、失败或恢复的那一帧（强调色边框），以及它在时间轴上的对应位置 | 帧不等间隔却不标时间戳；各行不是同一时刻；只放成功的那一次，不写第几次、共几次、怎么挑的；帧与曲线的时间轴不对齐；差分放大倍数不标；真机与仿真混排不标识 |
 | 配对差距哑铃图（Paired Dumbbell） | “同一任务或条件下，两种做法差多少、朝哪边”。配对数据，每对 2 个值，5–15 对 | 单栏，高 0.6 + 0.20 × 行数 | 连接两端点的线段（差距本身）和行尾的 Δ 标注 | 用分组柱状图让读者自己做减法；不按 Δ 排序；两端点只靠颜色区分；不同量纲的行共用一条轴 |
@@ -53,7 +54,7 @@
 
 ### 各图型的 Matplotlib 落点
 
-- **头图与框图**：`fig.subplot_mosaic` 排图像面板；框图用 `FancyBboxPatch` + `ax.annotate(arrowprops=...)`，或用 TikZ / draw.io 按同一 1:1 宽度和字号出图。积木和模板见第 7 节。
+- **头图、框图与 Bento 全景图**：`D.canvas(fig)` 英寸画布搭骨架；Bento 卡片用 `D.bento_card`、`D.pill_tag`、`D.stage_chevrons`、`D.dock_strip`，内嵌量化微柱必须用 `D.plot_axes` 真坐标轴。积木和模板见第 7 节。
 - **关键帧条带**：`GridSpec(height_ratios=[帧高, 曲线高])`；帧用 `ax.imshow(img)` + `ax.set_axis_off()`；时间戳用 `ax.text(0.03, 0.05, "t = 1.2 s", transform=ax.transAxes)` 加深色底；下方曲线用 `ax.axvline` 标出每一帧的时刻。
 - **哑铃图**：`ax.hlines(y, x0, x1, lw=1.2)` 画差距，两次 `ax.scatter` 画端点（基线空心方块、本文实心圆）；`y` 按 Δ 排序；行尾 `ax.text` 写 Δ。
 - **阶梯柱**：`ax.bar(x, h, width=0.62)`，`ax.set_ylim(0, None)`；个体点用 `ax.scatter(x + 均匀错开量, y, s=7)`，不用随机抖动；台阶差用 `ax.annotate('', xy=..., xytext=..., arrowprops=dict(arrowstyle='<->', lw=0.6))`。
@@ -632,8 +633,15 @@ python figcheck.py --widths 3.487,7.140 figs/*.pdf paper.pdf   # 宽度 + 字体
 | [Adaptive Compliance Policy](https://arxiv.org/html/2410.09309) Fig. 6、Fig. 8 | 曲线 + 条带；对比条带 | 刚度在哪一刻、沿哪个轴变化；基线具体怎么失败 | 曲线在上、帧在下，共用时间轴并按预测段分格，帧里坐标轴的颜色与曲线颜色一一对应。对比条带的行是方法、列是过程帧加前后对比，失败原因用一个上色短语写在失败行上方，失败区域用同色线圈出 |
 | [FACTR](https://arxiv.org/html/2502.17432) Fig. 1 与注意力分析图 | 头图；曲线 + 条带 | 力反馈遥操作加策略泛化；策略何时从看图转向看力 | 头图左半一张系统大图、右半任务网格，“实线 = 力、虚线 = 运动”的箭头图例只定义一次。分析图里基线与本文并排两个容器，本文标题加粗，关键帧用粗边框并用同色箭头连到曲线上的交叉点 |
 | [3D-ViTac](https://arxiv.org/html/2410.24091) Fig. 1、Fig. 3、Fig. 4 | 头图；框图；条带 | 触觉信号长什么样、怎么与视觉融合、用在哪 | 每张任务照片角上贴同一时刻的触觉读数小图，全图同一色图；框图里容器底色分模态，罗马数字把照片里的传感器、2D 信号、3D 点一一对应，大括号表示融合；条带里用虚线圈标目标位置，局部放大图用虚线框加引线 |
+| [GR00T N1](https://arxiv.org/html/2503.14734) Fig. 2、Fig. 3 | Bento / 系统总览 | 双系统架构与跨本体模块如何解耦 | 两块极简大圆角浅灰主干区分 System 2 与 System 1；彩色方块 Token 竖列贯穿数据流；仅特化模块填浅薄荷绿，冻结主干贴雪花图标，底部虚线回路标迭代步数 |
+| [ASPIRE](https://arxiv.org/html/2607.00272) Fig. 1 | Bento Overview | 闭环代码进化与海量技能库真机迁移 | 上半蓝/橙双环闭环（嵌真实 Git-diff 代码框与搜索树），下半绿色 `Skill Library` 从 150+ 缩略墙虚线放大出 4 帧带函数名的关键帧再连真机 |
+| [T-Rex](https://arxiv.org/html/2606.17055) Fig. 1、Fig. 3 | Bento Overview（骨架 A） | 多源预训练、三专家模型与触觉异步频率 | 首页左数据 KPI + 中三专家/数据集 + 右任务网格零留白排布；Fig. 3 底部拆出级联去噪卡和 5 Hz / 20 Hz 异步时间轴卡，图例独立虚线框 |
+| [Cosmos 3](https://arxiv.org/html/2606.02800) Fig. 1、[RoboTTT](https://arxiv.org/html/2607.15275) Fig. 2 | Bento 能力矩阵；双栏架构 | 全模态能力一眼扫清；训练与推理快权重差异 | 纯 TikZ 线性模态图标复用到 6 张能力卡；RoboTTT 左训练右推理对照，网格色阶加深 + 闪电图标画快权重更新 |
+| [Robota-RSI](https://arxiv.org/html/2612.13193) Fig. 1、Fig. 2、[Narcissus](https://arxiv.org/abs/2612.26114) Fig. 1 | Bento Overview（骨架 B） | 一套框架横跨多仿真、多本体与量化增益 | 顶/底 10–12 帧多本体缩略 Dock + 中央浅绿渐变核心卡（燕尾进度条 + 代码药丸）+ 底部带色条竖杠的证据微卡（直嵌微柱图与 `+10.9 pts`、`1.49× faster` 胶囊） |
+| [Cosmos-Latent-Policy](https://arxiv.org/abs/2612.23913) Fig. 1 | Bento Overview（骨架 A） | 一图讲完数据、双阶段网关、成绩单与开源 | `01 / 02 / 03` 三栏浅底 Bento 卡片：左栏数据量圆形 KPI，中栏深绿核心网关加 `STAGE 1/2` 对比，右栏直嵌迷你真机成绩表和开源清单 |
+| [PyRUA-Coder 1.0](https://arxiv.org/html/2612.17172) Fig. 1、Fig. 2 | Bento Overview（骨架 C）；方法对比 | 效率倍率、成功率与零样本真机同框证明 | Fig. 1 中央真机俯拍主场 + 左右四联极简灰红量化微柱（`29.2× fewer`、`25× faster`）+ 底栏 7 帧真机带；Fig. 2 旧方法整体压成浅灰降噪，仅本文上色 |
 
-这些图里不照搬的部分：具体的机器人照片与渲染视角、手绘图标和吉祥物、成套的配色与字体搭配。原图的存放：OpenVLA、Octo、HIL-SERL、Adaptive Compliance Policy、FACTR、3D-ViTac 这 6 篇在 arXiv 上以 CC BY 4.0 发布，表中对应的 12 张原图按图型放在仓库的 refs/ 目录，作者、出处和许可见 refs/README.md。UMI 和 π0 用的是 arXiv 非独占分发许可，没有授予第三方再分发的权利，仓库里只给链接。
+这些图里不照搬的部分：具体的机器人照片与渲染视角、手绘图标和吉祥物、成套的配色与字体搭配。原图的存放：OpenVLA、Octo、HIL-SERL、Adaptive Compliance Policy、FACTR、3D-ViTac、ASPIRE、T-Rex、Cosmos 3、RoboTTT、GR00T N1 这 11 篇在 arXiv 上以 CC BY 4.0 发布，表中对应的 18 张原图按图型放在仓库的 `refs/` 目录（含 `refs/bento/`），作者、出处和许可见 `refs/README.md`。UMI、π0、Robota-RSI、PyRUA-Coder 1.0、Narcissus、Cosmos-Latent-Policy 用的是 arXiv 非独占分发许可，没有授予第三方再分发的权利，仓库里只给链接。
 
 ### 7.2 头图的画法
 
@@ -665,24 +673,47 @@ python figcheck.py --widths 3.487,7.140 figs/*.pdf paper.pdf   # 宽度 + 字体
 - 传感器读数贴在帧的角上，同一组图用同一色图和同一数值范围。
 - 选帧规则写进图注：第几次试验、共几次、怎么选的。
 
-### 7.5 配套模板与积木
+### 7.5 全景 Bento Overview（2026 首页一图流）的画法
+
+2026 年英伟达与北美大组的首页 Fig. 1 普遍从“单张框图”进化为 **Bento 卡片式全景仪表盘**，一图同时交代数据规模、核心机制、量化收益与跨本体泛化。按论证重点三选一骨架：
+
+- **骨架 A：`01 / 02 / 03` 三栏全包仪表盘**（`examples/demo_bento_triad.py`，对标 `Cosmos-Latent-Policy`、`T-Rex`）：左栏数据缩略图 + KPI 胶囊（约占 28% 宽），中栏冻结主干 → 本文唯一高亮网关 → 下游策略（约占 40%），右栏内嵌真坐标轴微柱图 + 真机缩略与交付清单（约占 30%）。适合“数据 + 模型 + 开源生态”三位一体的基础模型论文。
+- **骨架 B：顶/底多本体 Dock + 中央核心卡 + 底栏三联证据微卡**（`examples/demo_bento_dock.py`，对标 `Robota-RSI`、`Narcissus`、`ASPIRE`）：顶栏 6–10 帧等宽缩略图一行铺开跨本体广度；中段左右输入输出夹中央高亮主卡（配 `Pre-train > Consolidate > Post-train` 燕尾阶段条与代码药丸）；底栏 3–4 张带主色左竖杠的证据微卡，最后一张内嵌微柱图与倍率胶囊。适合通用框架、Harness、Sim-to-Real 进化系统。
+- **骨架 C：中央真机主场 + 左右极简量化微柱 + 底栏任务带**（`examples/demo_bento_hero.py`，对标 `PyRUA-Coder 1.0`）：中间放一张洁净真机工作台照 + 方法名 + 双胶囊核心卖点；左翼放 2 组效率/延迟微横柱并直标倍率（`26× fewer`、`16× faster`）；右翼放 2 组域内/零样本微竖柱；底栏 6–7 帧零样本真机任务条带。适合主打实时性、效率倍率或零样本跨硬件冲击力的系统论文。
+
+五条硬性 Bento 规则：
+
+- **浅底细边卡片，禁粗黑框**：卡片底色 `#F6F7F9`、细边 `#DFE3E8`（0.6 pt）、圆角 0.07 in、卡片间距 0.08–0.12 in；用 `01/02/03` 编号徽章或标题前 `0.032 in` 主色短竖杠引导扫视，不靠加粗边框抢戏。
+- **单主色 + 旧方法灰化降噪**：全图仍严格遵守 1 个高饱和主色（`#004488`，只给本文核心模块、本文微柱、主增益胶囊）+ 灰阶；冻结模块用虚线框或雪花标，旧范式整体压浅灰。
+- **内嵌微柱必须是真坐标轴**：所有定量微图一律通过 `D.plot_axes` 创建真实 Matplotlib Axes 绘制，数值轴从 0 起、最多 2–4 根柱、柱顶直标数字、关掉多余边框与刻度，严禁手画假长度矩形。
+- **胶囊徽章克制使用**：每张证据微卡最多 1 个主色或浅底增益胶囊（如 `+10.9 pts`、`1.5× faster`、`zero-shot`），数字必须与正文和实验表逐位一致。
+- **Dock 条带统一裁切与角标**：多本体 / 多任务缩略图等宽等高，统一左上角深底白字 6.5 pt 短标签（1–2 词），不在小图上叠加长句。
+
+### 7.6 配套模板与积木
 
 | 文件 | 图型 | 版面（in） |
 | --- | --- | --- |
+| `examples/demo_bento_triad.py` | 2026 Bento 骨架 A：`01 / 02 / 03` 三栏全包仪表盘 | 通栏 7.14 × 2.55 |
+| `examples/demo_bento_dock.py` | 2026 Bento 骨架 B：顶栏多本体 Dock + 中央核心卡 + 底栏三联微卡 | 通栏 7.14 × 2.82 |
+| `examples/demo_bento_hero.py` | 2026 Bento 骨架 C：中央真机主场 + 左右四联量化微柱 + 底栏任务带 | 通栏 7.14 × 2.76 |
 | `examples/demo_teaser.py` | 头图（冲突型）：照片 → 线稿 → 反差曲线 | 通栏 7.14 × 2.25 |
 | `examples/demo_pipeline.py` | 系统框图加反馈回路 | 通栏 7.14 × 2.35 |
 | `examples/demo_filmstrip.py` | 两行关键帧条带，下挂力曲线 | 通栏 7.14 × 3.05 |
 | `examples/demo_diagnostics.py` | 胜负矩阵 + 失败模式堆叠条 | 通栏 7.14 × 2.05 |
 | `examples/demo_gallery.py` | 哑铃图、阶梯柱、响应曲线、帕累托散点 | 通栏 7.14 × 2.25 |
 
-模板里的照片位是灰色占位，数据是示例。五个模板合起来覆盖第 1 节的 9 类图。
+模板里的照片位是灰色占位，数据是示例。八个模板合起来覆盖第 1 节的 10 类图。
 
 `schematic.py` 提供非数据图的积木，全部画在“英寸画布”上：坐标单位就是印刷英寸，方框高 0.34 印出来就是 0.34 in。
 
 | 函数 | 作用 |
 | --- | --- |
 | `D.canvas(fig)` | 铺满整张图、以英寸为单位的 Axes |
-| `D.plot_axes(fig, x, y, w, h)` | 在英寸坐标处嵌一个普通数据 Axes |
+| `D.plot_axes(fig, x, y, w, h)` | 在英寸坐标处嵌一个普通数据 Axes（曲线或 Bento 微柱） |
+| `D.bento_card(ax, x, y, w, h, title, step, accent_bar)` | 2026 浅底细边 Bento 卡片，支持 `01/02/03` 编号徽章或主色左竖杠 |
+| `D.pill_tag(ax, x, y, text, role)` | 圆角胶囊徽章（KPI、倍率增益、状态标签或等宽代码 API 药丸） |
+| `D.stage_chevrons(ax, x, y, w, h, labels, active)` | 横向互锁燕尾阶段条，`active` 阶段主色高亮 |
+| `D.dock_strip(ax, x, y, w, h, tags, title, note)` | 顶/底多本体或多任务等宽缩略图 Dock 条带 |
 | `D.box(ax, x, y, w, h, text, role)` | 圆角方框；`role` 取 `plain`、`new`（本文新增）、`soft`、`data`、`ghost`（可选或冻结） |
 | `D.container(ax, x, y, w, h, title)` | 浅底色分组容器 |
 | `D.arrow(ax, p0, p1, text)`、`D.route(ax, points, text)` | 直线箭头；折线箭头，用于直角走线和反馈回路 |
@@ -706,7 +737,7 @@ D.arrow(ax, enc["r"], (2.9, 0.57), color=S.C["ours"])
 S.save(fig, "figs/fig2_pipeline.pdf", strict=True, min_pt=6.0)
 ```
 
-### 7.6 用外部工具画的时候
+### 7.7 用外部工具画的时候
 
 插画多、需要自由排版的头图和框图，用矢量工具（Figma、Illustrator、draw.io、PowerPoint、TikZ）更快。规则与 Matplotlib 图相同：
 

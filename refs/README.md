@@ -2,9 +2,53 @@
 
 规范第 7.1 节用到的参考图原图，按图型存放。只收录在 arXiv 上以 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 发布的论文；每张图下面写明作者、出处、许可和改动。
 
-这些图的版权归各自作者所有，这里按 CC BY 4.0 的署名要求转载，用于学习构图、层级和标注逻辑。许可信息于 2026-12-24 取自各论文的 arXiv 摘要页，对应下面标注的版本。
+这些图的版权归各自作者所有，这里按 CC BY 4.0 的署名要求转载，用于学习构图、层级和标注逻辑。许可信息于 2026-12-24 至 2026-12-25 取自各论文的 arXiv 摘要页，对应下面标注的版本。
 
 重新下载：`python refs/fetch_refs.py`。
+
+## 全景 Bento Overview（2026 首页一图流）
+
+### ASPIRE · Fig. 1
+
+![ASPIRE Fig. 1](bento/aspire_fig1_overview.png)
+
+- 可借鉴的语法：顶部双色闭环进化（左蓝执行引擎 + 多模态 Trace 缩略条，右橙编码智能体嵌真实 Git-diff 代码框与搜索树）；底部绿色 `Skill Library` 大容器把 150+ 仿真任务缩略墙通过虚线框放大出 4 帧带函数名的关键帧，再一箭连向真机 4 宫格。
+- 出处：Runyu Lu, Yubo Wu, Ethan Kou, Haotian Lin, Letian Fu, Wenli Xiao, Ajay Mandlekar, Yinzhen Xu, Guanya Shi, Ken Goldberg, Ang Chen, Mosharaf Chowdhury, Jan Kautz, Yuke Zhu, Linxi “Jim” Fan, Guanzhi Wang. “ASPIRE: Agentic Skills Discovery for Robotics”. [arXiv:2607.00272v2](https://arxiv.org/abs/2607.00272v2)，Fig. 1。原图：<https://arxiv.org/html/2607.00272v2/system_design.png>
+- 许可：CC BY 4.0。改动：无。
+
+### T-Rex · Fig. 3
+
+![T-Rex Fig. 3](bento/trex_fig3_mot-overview.png)
+
+- 可借鉴的语法：多卡片 Bento 架构拆解——顶部共享注意力三专家横向并排（蓝 / 绿 / 紫区分 Latent / Action / Tactile 专家）；底部左右分出“两阶段级联去噪”卡片和“5 Hz vs. 20 Hz 异步执行时间轴”卡片，并用独立虚线框统一图例。
+- 出处：Dantong Niu, Zhuoyang Liu, Zekai Wang, Boning Shao, Zhao-Heng Yin, ..., Fei-Fei Li, Ken Goldberg, Jitendra Malik, Pieter Abbeel, Yuke Zhu, Danfei Xu, Linxi “Jim” Fan, Trevor Darrell. “T-Rex: Tactile-Reactive Dexterous Manipulation”. [arXiv:2606.17055v2](https://arxiv.org/abs/2606.17055v2)，Fig. 3。原图：<https://arxiv.org/html/2606.17055v2/model_v2_0524.png>
+- 许可：CC BY 4.0。改动：无。
+
+### Cosmos 3 · Fig. 1
+
+![Cosmos 3 Fig. 1](bento/cosmos3_fig1_overview.png)
+
+- 可借鉴的语法：纯 TikZ 矢量极简 Bento 矩阵——顶部单一核心主卡 + 5 枚模态线性图标，底部 6 张等宽细边圆角能力卡复用同一套模态图标表达不同输入输出组合。
+- 出处：NVIDIA. “Cosmos 3: Omnimodal World Models for Physical AI”. [arXiv:2606.02800v4](https://arxiv.org/abs/2606.02800v4)，Fig. 1。原图：<https://arxiv.org/html/2606.02800v4/tikz_cosmos3_overview.png>
+- 许可：CC BY 4.0。改动：无。
+
+### RoboTTT · Fig. 2
+
+![RoboTTT Fig. 2](bento/robottt_fig2_overview.png)
+
+- 可借鉴的语法：左右分栏对照训练与推理；中间用色阶逐渐加深的网格矩阵加闪电图标直观表现测试时快权重更新；底部单行扁平色块图例统一所有 token 含义。
+- 出处：Yunfan Jiang, Yevgen Chebotar, Ruijie Zheng, Fengyuan Hu, Yunhao Ge, Jimmy Wu, Tianyuan Dai, Scott Reed, Li Fei-Fei, Yuke Zhu, Linxi “Jim” Fan. “RoboTTT: Context Scaling for Robot Policies”. [arXiv:2607.15275v1](https://arxiv.org/abs/2607.15275v1)，Fig. 2。原图：<https://arxiv.org/html/2607.15275v1/model_arch-fig.png>
+- 许可：CC BY 4.0。改动：无。
+
+### GR00T N1 · Fig. 2 & Fig. 3
+
+![GR00T N1 Fig. 2](bento/groot-n1_fig2_overview.png)
+
+![GR00T N1 Fig. 3](bento/groot-n1_fig3_architecture.png)
+
+- 可借鉴的语法：两块极简大圆角浅灰主干容器区分 System 2（VLM）与 System 1（DiT）；彩色方块 Token 竖列贯穿全图，动作去噪用浅橙到深橙渐变；Fig. 3 仅跨本体特化模块用极浅薄荷绿，冻结模块右上角贴雪花图标，底部虚线回路标 `K iterations`。
+- 出处：NVIDIA GEAR Team. “GR00T N1: An Open Foundation Model for Generalist Humanoid Robots”. [arXiv:2503.14734v2](https://arxiv.org/abs/2503.14734v2)，Fig. 2 & Fig. 3。原图：<https://arxiv.org/html/2503.14734v2/groot_inference_yuke_v2.png>、<https://arxiv.org/html/2503.14734v2/groot_model_v6.png>
+- 许可：CC BY 4.0。改动：无。
 
 ## 头图 / Teaser
 
@@ -112,7 +156,7 @@
 
 ## 只给链接的图
 
-下面两篇在 arXiv 上用的是 [arXiv 非独占分发许可](https://arxiv.org/licenses/nonexclusive-distrib/1.0/)，没有授予第三方再分发的权利，所以原图不放进仓库。
+下面这些论文在 arXiv 上用的是 [arXiv 非独占分发许可](https://arxiv.org/licenses/nonexclusive-distrib/1.0/)，没有授予第三方再分发的权利，所以原图不放进仓库。
 
 | 论文与图 | 图型 | 可借鉴的语法 | 原图链接 |
 | --- | --- | --- | --- |
@@ -122,5 +166,11 @@
 | π0 Fig. 1 | 头图 | 三栏“输入 → 模型 → 结果”；全图只有一处高饱和；每个结果标题里只有一个关键词上色 | <https://arxiv.org/html/2410.24164v4/teaser_fig.png> |
 | π0 Fig. 3 | 框图 | 主干画成横跨 token 块的白色长条，编码器画成梯形，输入从下进、输出从上出 | <https://arxiv.org/html/2410.24164v4/overview.png> |
 | π0 微调结果柱图 | 柱图 | 同一色相，以实心、斜线、空心区分变体 | <https://arxiv.org/html/2410.24164v4/figures/complex_finetune.png> |
+| Robota-RSI Fig. 1 | Bento Overview（骨架 B） | 顶部 12 帧跨平台 Dock + 中央浅绿渐变核心卡（燕尾进度条 + 代码药丸）+ 底部 4 张带色条竖杠标题的证据微卡（直嵌微柱图） | <https://arxiv.org/html/2612.13193v1/fig-teaser.png> |
+| Robota-RSI Fig. 2 | Bento Overview（骨架 B） | 三阶段燕尾大箭头配代码打包流，底栏三联定量微柱 + `+10.9 pts` / `1.49× faster` 绿边倍率胶囊 | <https://arxiv.org/html/2612.13193v1/fig-lifecycle.png> |
+| PyRUA-Coder 1.0 Fig. 1 | Bento Overview（骨架 C） | 中央真机俯拍主场 + 双胶囊卖点，左右四联极简灰红量化微柱（`29.2× fewer`、`25× faster`），底栏 7 帧零样本真机带 | <https://arxiv.org/html/2612.17172v1/fig_teaser.png> |
+| PyRUA-Coder 1.0 Fig. 2 | Bento 方法总览 | 旧范式整体压成浅灰降噪，仅本文深红 + 藏青点亮；右侧分层 API 药丸 + 叠卡式本体库 | <https://arxiv.org/html/2612.17172v1/fig_method.png> |
+| Narcissus Fig. 1 | Bento Overview（骨架 B） | 上半真机 vs. 孪生镜像 + 中央进化圆环 + 4 条微证据卡，中段 ①②③④ 胶囊步骤条，底栏 10 本体缩略 Dock | <https://arxiv.org/abs/2612.26114v1> |
+| Cosmos-Latent-Policy Fig. 1 | Bento Overview（骨架 A） | 经典 `01 / 02 / 03` 三栏 Bento 仪表盘：数据规模 KPI → 中央深绿 Latent Gateway（Stage 1/2）→ 迷你定量成绩表与开源清单 | <https://arxiv.org/abs/2612.23913v1> |
 
-想在本机离线查看这 6 张图，可以运行 `python refs/fetch_refs.py --local`。它们会下载到 `refs/_local/`，这个目录已写进 `.gitignore`，不要提交。
+想在本机离线查看其中带 HTML 原图直链的 10 张图，可以运行 `python refs/fetch_refs.py --local`。它们会下载到 `refs/_local/`，这个目录已写进 `.gitignore`，不要提交。

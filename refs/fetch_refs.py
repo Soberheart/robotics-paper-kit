@@ -33,13 +33,24 @@ FIGURES = [
     ("filmstrip/factr_attention-analysis.png", "2502.17432v2", "rollout_analysis.png", "FACTR", "attention analysis", CC_BY),
     ("filmstrip/3d-vitac_fig4_rollout.png", "2410.24091v2", "quantative_result_2.png", "3D-ViTac", "Fig. 4", CC_BY),
     ("results/openvla_fig3_bridge-results.png", "2406.09246v3", "bridge_results.png", "OpenVLA", "Fig. 3", CC_BY),
-    # ---- 以下两篇不能再分发：只在加 --local 时下载到 refs/_local/ ----
+    # ---- 2026 Bento 全景 Overview 与英伟达 / 北美大组高密度系统总览（CC BY 4.0）----
+    ("bento/aspire_fig1_overview.png", "2607.00272v2", "system_design.png", "ASPIRE", "Fig. 1", CC_BY),
+    ("bento/trex_fig3_mot-overview.png", "2606.17055v2", "model_v2_0524.png", "T-Rex", "Fig. 3", CC_BY),
+    ("bento/cosmos3_fig1_overview.png", "2606.02800v4", "tikz_cosmos3_overview.png", "Cosmos 3", "Fig. 1", CC_BY),
+    ("bento/robottt_fig2_overview.png", "2607.15275v1", "model_arch-fig.png", "RoboTTT", "Fig. 2", CC_BY),
+    ("bento/groot-n1_fig2_overview.png", "2503.14734v2", "groot_inference_yuke_v2.png", "GR00T N1", "Fig. 2", CC_BY),
+    ("bento/groot-n1_fig3_architecture.png", "2503.14734v2", "groot_model_v6.png", "GR00T N1", "Fig. 3", CC_BY),
+    # ---- 以下论文不能再分发：只在加 --local 时下载到 refs/_local/ ----
     ("_local/umi_fig1_teaser.png", "2402.10329v3", "UMI-Teaser.png", "UMI", "Fig. 1", ARXIV),
     ("_local/umi_fig5_policy-interface.png", "2402.10329v3", "UMI-method.png", "UMI", "Fig. 5", ARXIV),
     ("_local/umi_fig7_rollouts.png", "2402.10329v3", "UMI-Task.png", "UMI", "Fig. 7", ARXIV),
     ("_local/pi0_fig1_teaser.png", "2410.24164v4", "teaser_fig.png", "pi0", "Fig. 1", ARXIV),
     ("_local/pi0_fig3_overview.png", "2410.24164v4", "overview.png", "pi0", "Fig. 3", ARXIV),
     ("_local/pi0_finetune-bars.png", "2410.24164v4", "figures/complex_finetune.png", "pi0", "fine-tuning results", ARXIV),
+    ("_local/robota-rsi_fig1_bento.png", "2612.13193v1", "fig-teaser.png", "Robota-RSI", "Fig. 1", ARXIV),
+    ("_local/robota-rsi_fig2_lifecycle.png", "2612.13193v1", "fig-lifecycle.png", "Robota-RSI", "Fig. 2", ARXIV),
+    ("_local/pyrua_fig1_hero-bento.png", "2612.17172v1", "fig_teaser.png", "PyRUA-Coder 1.0", "Fig. 1", ARXIV),
+    ("_local/pyrua_fig2_method-bento.png", "2612.17172v1", "fig_method.png", "PyRUA-Coder 1.0", "Fig. 2", ARXIV),
 ]
 
 
