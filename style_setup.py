@@ -65,6 +65,42 @@ C = {
 TEXT = {"ours": "#004488", "base": "#B85100", "third": "#00807A",
         "pos": "#00807A", "neg": "#CC3311", "gray_mid": "#6B6B6B"}
 
+# 2026 北美具身大模型暖米灰 Bento 语义色板（对标 π0 / OpenVLA / 硅谷 Foundation-Model Tech Report）
+OATMEAL_BENTO = {
+    "card_fc": "#EFECE4",       # 燕麦暖米灰主卡片填充
+    "card_ec": "#D6D1C4",       # 低对比暖灰卡片细边
+    "inset_fc": "#F8F6F1",      # 卡片内部浅象牙嵌入底板（微柱图 / 指令框 / DPO 偏好框）
+    "dock_fc": "#F1EAEF",       # 侧栏数据栈 / 底栏部署条带柔粉紫灰底
+    "dock_ec": "#DECFE0",       # 侧栏 / 底栏细边
+    "divider": "#C4BEB0",       # 极细虚线十字分割线
+    "backbone_fc": "#E4D3EC",   # 丁香淡紫主干填充（VLM / VLA Backbone）
+    "backbone_ec": "#6D597A",   # 丁香深紫描边与主干文字
+    "expert_fc": "#F6D280",     # 蜂蜜琥珀动作专家 / 解码器填充
+    "expert_ec": "#B8841E",     # 琥珀深棕金描边与文字
+    "world_fc": "#3F7062",      # 深鼠尾草青绿（本文核心后训练 / 世界模型 / 主胜率柱）
+    "world_mid": "#528D7C",     # 中阶青绿（次优变体 / 中间阶段柱）
+    "world_soft": "#DCEBE6",    # 浅薄荷青绿（增益胶囊底色 / 表格 Improvement 行）
+    "coral": "#D87A68",         # 低饱和珊瑚陶土红（基线对照 / 干扰误差 / 负样本）
+    "coral_soft": "#F6E2DD",    # 浅珊瑚底色
+    "slate_fc": "#C5D6E2",      # 冻结视觉编码器冷灰蓝填充
+    "slate_ec": "#5A7D95",      # 冻结模块描边与雪花色
+}
+
+# 顶刊三层莫兰迪语义色架构色板（对标 Stanford / MIT T-RO & RSS 系统框图）
+MORANDI_TIERS = {
+    "agent": dict(fc="#FCE8DF", bg="#FFF6F1", ec="#E09F83", tc="#6E351D", label="Agent Level"),
+    "bridge": dict(fc="#E4F2E6", bg="#F3FAF4", ec="#7BB284", tc="#23532B", label="Bridge Level"),
+    "robot": dict(fc="#E3EFFA", bg="#F2F8FD", ec="#7BAEDB", tc="#1D4B73", label="Robot Level"),
+}
+
+# 顶刊多阶段数据流编号箭头色（① → ④ 跨层级闭环）
+MORANDI_PHASES = [
+    dict(num="1", color="#2B2B2B", label="State Graph Init"),
+    dict(num="2", color="#D97F54", label="VLM Planning"),
+    dict(num="3", color="#4688C2", label="Skill Execution"),
+    dict(num="4", color="#9A56B2", label="Verify & Recover"),
+]
+
 # 颜色、线型、标记、填充四者同步变化，黑白打印和色弱视角下仍可区分
 # 顺序固定：本文 → 关键基线 → 第 3 条 → 其余基线
 SERIES = [
@@ -98,6 +134,8 @@ def use(columnwidth_pt=None, textwidth_pt=None, base=8.0):
         "font.family": "sans-serif",
         "font.sans-serif": ["Arial", "Helvetica", "Liberation Sans",
                             "Nimbus Sans", "DejaVu Sans"],
+        "font.monospace": ["Consolas", "DejaVu Sans Mono",
+                           "Liberation Mono", "Courier New"],
         "mathtext.fontset": "dejavusans",   # 公式符号也用无衬线
         "mathtext.default": "regular",      # 单位、下标不自动变斜体
         "axes.unicode_minus": True,         # 负号用 U+2212，而不是连字符
