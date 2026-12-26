@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!-- 空白起始页：只演示 1:1 尺寸、字体和颜色变量怎么用，不是版式模板。版式按自己的内容设计。 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: 3.487in 2.200in; margin: 0; }
+  :root {
+    --a: #1170AA; --a-soft: #A3CCE9; --a-bg: #E8F2FA;
+    --b: #C85200; --b-fill: #FC7D0B; --b-soft: #FFBC79; --b-bg: #FFF1E4;
+    --ink: #222222; --dark: #57606C; --mid: #7B848F; --light: #C8D0D9; --bg: #F4F6F8;
+  }
+  html, body { margin: 0; padding: 0; background: #FFFFFF; color: var(--ink); font-family: Arial, sans-serif; }
+  .page { box-sizing: border-box; width: 3.487in; height: 2.200in; padding: 0.10in; background: var(--bg);
+          display: flex; flex-direction: column; justify-content: center; text-align: center; }
+  .title { font-size: 8pt; font-weight: 700; }
+  .label { font-size: 7pt; color: var(--dark); margin-top: 4pt; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="title">Title, 8 pt bold</div>
+    <div class="label">Label, 7 pt. <span style="color: var(--a)">Condition A</span> and <span style="color: var(--b)">condition B</span>.</div>
+  </div>
+</body>
+</html>

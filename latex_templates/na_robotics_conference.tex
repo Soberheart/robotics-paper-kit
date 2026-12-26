@@ -1,0 +1,236 @@
+% =============================================================================
+% na_robotics_conference.tex -- two-column skeleton for a robotics paper
+%   - columnwidth = 252.0 pt (3.487 in), textwidth = 516.0 pt (7.140 in)
+%   - Every paragraph is a short note on what to write there. No sample prose.
+%   - Every number is XX. Every figure is a grey box at its printed size.
+%   Replace the class and geometry with the target venue's own template.
+%
+% Compile: tectonic -X compile latex_templates/na_robotics_conference.tex
+%      or: pdflatex na_robotics_conference.tex   (run twice)
+% =============================================================================
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+% ---- Exact Two-Column US-Letter Geometry (252.0 pt / 516.0 pt) --------------
+\usepackage[
+  letterpaper,
+  top=0.70in,
+  bottom=0.72in,
+  left=0.68in,
+  right=0.68in,
+  columnsep=0.166in
+]{geometry}
+
+% ---- Typography: 10pt Times Body + Helvetica Sans + Clean Math --------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.90]{helvet}
+\usepackage{courier}
+\usepackage{amsmath,amssymb,amsfonts,bm}
+\DeclareMathAlphabet{\mathcal}{OMS}{cmsy}{m}{n}
+\usepackage{microtype}
+
+% ---- Graphics, Monochrome Tables, Floats & Links -------------
+\usepackage{graphicx}
+\usepackage{booktabs,multirow,array,tabularx}
+\usepackage{flafter} % a float never appears before the text that introduces it
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage[
+  font={small},
+  labelfont={normalfont},
+  labelsep=period,
+  skip=5pt
+]{caption}
+\captionsetup[table]{skip=4pt}
+
+\definecolor{linkblue}{HTML}{1170AA}
+\definecolor{oursgray}{HTML}{EBEBEB}
+\definecolor{panelgray}{HTML}{F4F6F8}
+\definecolor{notegray}{HTML}{57606C}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue
+]{hyperref}
+
+% ---- Left-Aligned Bold Numbered Section & Subsection Headings ----
+\makeatletter
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\hspace{0.45em}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-1.75ex \@plus -0.35ex \@minus -0.2ex}%
+  {0.75ex \@plus 0.15ex}%
+  {\normalfont\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-1.30ex \@plus -0.25ex \@minus -0.15ex}%
+  {0.50ex \@plus 0.10ex}%
+  {\normalfont\normalsize\bfseries}}
+\makeatother
+
+% ---- Clean Line-Breaking & Airy Float Spacing (Zero Overfull/Underfull) -----
+\raggedbottom
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.6em}
+\tolerance=900
+\hbadness=2500
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\dbltopfraction}{0.85}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.80}
+\renewcommand{\dblfloatpagefraction}{0.80}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+
+% ---- Small macros -----------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+
+% \todo{...}: what this paragraph has to say. Delete every one before submission.
+\newcommand{\todo}[1]{\textcolor{notegray}{[#1]}}
+% \figbox{width}{height}{text}: grey box that holds the place of a figure at 1:1 size.
+\newcommand{\figbox}[3]{{\setlength{\fboxsep}{0pt}\colorbox{panelgray}{\parbox[c][#2][c]{#1}{\centering\small\textcolor{notegray}{#3}}}}}
+
+\begin{document}
+\typeout{columnwidth=\the\columnwidth, textwidth=\the\textwidth}
+
+\twocolumn[{%
+  \begin{center}
+    {\Large\bfseries Paper Title: A Plain Statement of What Is Shown\par}
+    \vspace{0.9em}
+    {\normalsize Anonymous Authors\par}
+    \vspace{1.1em}
+  \end{center}%
+}]
+
+\begin{center}{\large\bfseries Abstract}\end{center}
+\todo{Background: one sentence that a reader outside the field understands.}
+\todo{Gap: what current practice misses. Start with However or Yet.}
+\todo{Goal: what this paper does, in one sentence.}
+\todo{Key idea: one or two sentences in plain nouns, no new abbreviations.}
+\todo{Main result: one sentence, with one or two numbers at most: XX.}
+\todo{Meaning: what others can do with it, and the limits of the claim.}
+\todo{About 190 words in all.}
+
+\section{Introduction}
+\todo{Paragraph 1. The setting, and why the problem matters. Name one concrete scene.}
+
+\begin{figure}[t]
+  \centering
+  \figbox{\columnwidth}{2.2in}{Figure 1\\one column, 3.487 $\times$ 2.2 in\\the one thing the reader should remember}
+  \caption{\textbf{One-sentence conclusion.} \todo{Then what is shown, what was held fixed, and how the example was chosen.}}
+  \label{fig:teaser}
+\end{figure}
+
+\todo{Paragraph 2. What people do now, and the case where it goes wrong. Point to Figure~\ref{fig:teaser}.}
+
+\todo{Paragraph 3. The question, and the idea that answers it.}
+
+\todo{Paragraph 4. What was found, with the main number: XX.}
+
+\todo{Paragraph 5. The closest prior work, and the one difference that matters.}
+
+\noindent Our contributions are:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=2pt]
+  \item \todo{Contribution 1, and the section that supports it.}
+  \item \todo{Contribution 2, and the section that supports it.}
+  \item \todo{Contribution 3, only if there is one.}
+\end{itemize}
+
+\section{Related Work}
+\todo{Two or three groups of work. For each: what it solved, what it leaves open, how this paper differs. Cite like this~\cite{placeholder1,placeholder2}.}
+
+\section{Method}
+\todo{Start with the setup: inputs, outputs, and symbols. Define each symbol once.}
+
+\begin{figure*}[t]
+  \centering
+  \figbox{\textwidth}{2.2in}{Figure 2\\full width, 7.140 $\times$ 2.2 in\\two or three blocks from left to right, at most 60 words, one visual focus}
+  \caption{\textbf{One-sentence conclusion.} \todo{Then the order in which to read the figure.}}
+  \label{fig:method}
+\end{figure*}
+
+\subsection{First Step}
+\todo{What it does, why it is needed, then the equation.}
+\begin{equation}
+  y = f_{\theta}(x)
+  \label{eq:model}
+\end{equation}
+\todo{Say what each symbol in~\eqref{eq:model} means.}
+
+\subsection{Second Step}
+\todo{Same order: purpose, reason, equation.}
+
+\section{Experiments}
+\todo{List the questions that the experiments answer. One subsection for each.}
+
+\subsection{Setup}
+\todo{Data, splits, baselines, metrics, number of trials, seeds, and hardware.}
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{One-sentence conclusion.} \todo{Metric, unit, number of trials. Bold is best, underline is second.}}
+  \label{tab:main}
+  \small
+  \begin{tabularx}{\columnwidth}{lYYY}
+    \toprule
+    Method & Metric 1 $\uparrow$ & Metric 2 $\downarrow$ & Metric 3 $\uparrow$ \\
+    \midrule
+    Baseline A & XX & XX & XX \\
+    Baseline B & \underline{XX} & \underline{XX} & XX \\
+    \rowcolor{oursgray}
+    \textbf{Ours} & \textbf{XX} & \textbf{XX} & \textbf{XX} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Main Result}
+\todo{Answer the first question in the first sentence, then point to Table~\ref{tab:main}. Report the size of the effect and its uncertainty.}
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{One-sentence conclusion.} \todo{What was removed in each row.}}
+  \label{tab:ablation}
+  \small
+  \begin{tabularx}{\columnwidth}{lYY}
+    \toprule
+    Variant & Metric 1 $\uparrow$ & Change \\
+    \midrule
+    Full method & XX & -- \\
+    Without part A & XX & $-$XX \\
+    Without part B & XX & $-$XX \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{What Matters}
+\todo{Which part causes the gain. Table~\ref{tab:ablation}.}
+
+\begin{figure}[t]
+  \centering
+  \figbox{\columnwidth}{2.2in}{Figure 3\\one column, 3.487 $\times$ 2.2 in\\the evidence behind the main claim}
+  \caption{\textbf{One-sentence conclusion.} \todo{Then $n$, and what the error bars are.}}
+  \label{fig:evidence}
+\end{figure}
+
+\subsection{Failures and Limits}
+\todo{Where it fails, how often (k of n), and what the results do not show.}
+
+\section{Conclusion}
+\todo{The finding, its limits, and one open question. No new results here.}
+
+{\small
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{placeholder1} A.~Author \emph{et al.}, ``Title of a real paper,'' in \emph{Venue}, year.
+\bibitem{placeholder2} B.~Author \emph{et al.}, ``Title of another real paper,'' \emph{Journal}, year.
+\end{thebibliography}
+}
+
+\end{document}

@@ -1,6 +1,6 @@
-# 机器人论文 Matplotlib 绘图规范与检查清单
+# 机器人论文绘图规范与检查清单（HTML/SVG 真机混排 + Matplotlib 定量图 + LaTeX 双栏版式）
 
-最后更新：2026-12-25　|　配套代码：[`style_setup.py`](../style_setup.py)、[`schematic.py`](../schematic.py)、[`figcheck.py`](../figcheck.py)、[`examples/`](../examples)　|　参考图库：[`refs/`](../refs)
+最后更新：2026-12-27　|　配套代码：[`html_svg/`](../html_svg)、[`latex_templates/`](../latex_templates)、[`style_setup.py`](../style_setup.py)、[`schematic.py`](../schematic.py)、[`figcheck.py`](../figcheck.py)、[`examples/`](../examples)　|　参考图库：[`refs/`](../refs)
 
 ## 速查卡
 
@@ -17,7 +17,7 @@
 | 宽度 | `figsize` 的宽 = 实测栏宽或版心宽；LaTeX 只写 `width=\columnwidth` 或 `width=\textwidth` |
 | 字号 | 标题和轴标签 8 pt，刻度和标注 7 pt，面板字母 9 pt 加粗；下限 7 pt |
 | 线宽 | 主线 1.3、辅线 1.0、参照虚线 0.8、轴线 0.6、网格 0.5、误差棒 0.8 pt；不细于 0.4 pt |
-| 颜色 | 本文 `#004488`，对照 `#D55E00`，强调 `#DDAA33`，其余灰阶；每张图 ≤ 2 个身份色 + 1 个强调色 |
+| 颜色 | 全仓库一套：本文 `#1170AA`，对照 `#C85200`（大块填充用 `#FC7D0B`），其余灰阶；一张图只有蓝、橙两种彩色 |
 | 冗余编码 | 实线实心圆 → 虚线空心方 → 点线三角 → 点划线菱形 |
 | 导出 | 矢量 PDF，`pdf.fonttype = 42`，不用 `bbox_inches="tight"` |
 | 位图 | 源像素：照片和渲染 ≥ 300 × 印刷英寸，线稿和截图 ≥ 600 × 印刷英寸 |
@@ -89,44 +89,48 @@
 
 ### 2.2 色彩系统
 
+**全仓库只有这一套颜色**，头图、框图、数据图、表格都用它。色值取自一篇论文的图：Stanford REAL Lab 的 [Vision in Action](https://arxiv.org/abs/2506.15666)。不要再从别的论文取色。深橙和深灰是为了写字清楚自己加的，三个底色是对应颜色的淡色。
+
 | 角色 | HEX | 亮度 L\* | 与白底对比度 | 用途与限制 |
 | --- | --- | --- | --- | --- |
-| 主色（本文 / 条件 A） | `#004488` | 29 | 9.6:1 | 线、点、柱、文字都可以 |
-| 对比色（关键基线 / 条件 B） | `#D55E00` | 54 | 3.9:1 | 线、点、柱；写文字时换加深色 `#B85100`（5.0:1） |
-| 第 3 身份色（只在必须时） | `#009988` | 57 | 3.5:1 | 配点线和三角标记；写文字时换 `#00807A`（4.8:1） |
-| 强调色 | `#DDAA33` | 73 | 2.1:1 | 关键帧边框、底带、图像上的框和箭头，线宽 ≥ 1.5 pt；不用于白底上的细线和文字 |
-| 语义·正向 | `#009988` | 57 | 3.5:1 | 提升、成功、胜；必须同时带 + 号或 ▲ |
-| 语义·负向 | `#CC3311` | 46 | 5.2:1 | 下降、失败、负；必须同时带 − 号或 ▼ |
+| 蓝（本文 / 条件 A） | `#1170AA` | 45 | 5.4:1 | 线、点、柱、文字都可以 |
+| 浅蓝 | `#A3CCE9` | 80 | 1.7:1 | 同一对象的次要部分；不写字 |
+| 深橙（对照 / 条件 B 的线和字） | `#C85200` | 50 | 4.5:1 | 线、空心标记、文字 |
+| 亮橙（条件 B 的填充） | `#FC7D0B` | 66 | 2.6:1 | 柱体、大色块；不写字、不画细线 |
+| 浅橙 | `#FFBC79` | 81 | 1.7:1 | 次要部分、关键帧边框、底带，线宽 ≥ 1.5 pt；不写字 |
 | 墨色 | `#222222` | 13 | 15.9:1 | 文字、坐标轴、个体数据点 |
-| 深灰 | `#595959` | 38 | 7.0:1 | 次要文字、引线（灰色文字也可用 `#6B6B6B`，5.3:1） |
-| 中灰 | `#8C8C8C` | 58 | 3.4:1 | 其他基线的数据标记、参照线 |
-| 浅灰 | `#C8C8C8` | 81 | 1.7:1 | 非主角柱体的填充，必须加 `#222222` 描边 |
-| 网格灰 | `#E6E6E6` | 91 | 1.3:1 | 网格、底纹 |
+| 深灰 | `#57606C` | 40 | 6.4:1 | 次要文字、引线、第 3 条序列、冻结模块 |
+| 中灰 | `#7B848F` | 55 | 3.8:1 | 其他基线的标记、参照线、结构框线 |
+| 浅灰 | `#C8D0D9` | 83 | 1.6:1 | 非主角柱体的填充，必须加 `#222222` 描边 |
+| 网格灰 | `#E6E6E6` | 91 | 1.2:1 | 网格、底纹 |
+| 分区底色 | `#E8F2FA`、`#FFF1E4`、`#F4F6F8` | 95–97 | 1.1:1 | 蓝区、橙区、中性区；无边框 |
 
 这套颜色在色觉模拟下的实测分离度（CAM02-UCS 色差 ΔE，100% 严重度）：
 
 | 颜色对 | 正常 | 绿色弱 | 红色弱 | 蓝色弱 | 灰度 ΔL\* | 结论 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 主色 `#004488` 与对比色 `#D55E00` | 66 | 63 | 53 | 61 | 25 | 单靠颜色或单靠灰度都能分开 |
-| 正向 `#009988` 与负向 `#CC3311` | 59 | 31 | 30 | 65 | 11 | 色弱可分，灰度不可靠，必须加符号 |
-| 对比色 `#D55E00` 与第 3 色 `#009988` | 53 | 33 | 26 | 60 | 3 | 灰度下分不开，必须靠线型和标记 |
-| 对比色 `#D55E00` 与中灰 `#8C8C8C` | 35 | 29 | 28 | 38 | 4 | 灰度下分不开，必须靠线型和标记 |
-| 对比色 `#D55E00` 与负向 `#CC3311` | 13 | 8 | 12 | 9 | 8 | 太接近，不得出现在同一张图 |
+| 蓝 `#1170AA` 与亮橙 `#FC7D0B` | 66 | 62 | 52 | 59 | 21 | 单靠颜色或单靠灰度都能分开 |
+| 蓝 `#1170AA` 与深橙 `#C85200` | 60 | 53 | 47 | 59 | 5 | 色弱可分；灰度分不开，线条必须一实一虚 |
+| 深橙 `#C85200` 与中灰 `#7B848F` | 41 | 34 | 33 | 44 | 5 | 灰度分不开，必须靠线型和标记 |
+| 蓝 `#1170AA` 与深灰 `#57606C` | 18 | 17 | 17 | 15 | 5 | 比较接近，同图时必须靠线型和标记 |
+| 浅蓝 `#A3CCE9` 与浅橙 `#FFBC79` | 39 | 37 | 33 | 37 | 1 | 灰度分不开，不单独靠它们区分 |
 
 使用规则：
 
-- 单张图的高饱和色上限：2 个身份色 + 1 个强调色。第 3 个身份色只在三方对比避不开时启用；≥ 4 条序列时，其余一律中灰加直接标注。
+- 一张图只有蓝和橙两种彩色。≥ 3 条序列时，其余一律用灰加直接标注，不加新颜色。
+- 正向用蓝加 + 号或 ▲，负向用橙加 − 号或 ▼，不另设红绿。
+- 结构框、底座、冻结模块、流程箭头用灰。彩色只留给要比较的两样东西，这样视觉重点才出得来。
 - 颜色、线型、标记、填充同步变化，顺序固定：
 
 | 序列 | 颜色 | 线型（`linestyle`） | 标记 | 柱体纹理（`hatch`） |
 | --- | --- | --- | --- | --- |
-| 本文 | `#004488` | 实线 `'-'` | 实心圆 `'o'` | 无 |
-| 关键基线 | `#D55E00` | 虚线 `(0, (4, 2))` | 空心方 `'s'` | `'////'` |
-| 第 3 条 | `#009988` | 点线 `(0, (1, 1.2))` | 实心三角 `'^'` | `'....'` |
-| 其余基线 | `#8C8C8C` | 点划线 `(0, (4, 1.5, 1, 1.5))` | 空心菱形 `'D'` | `'xxxx'` |
+| 本文 | `#1170AA` | 实线 `'-'` | 实心圆 `'o'` | 无 |
+| 关键基线 | `#C85200` | 虚线 `(0, (4, 2))` | 空心方 `'s'` | `'////'` |
+| 第 3 条 | `#57606C` | 点线 `(0, (1, 1.2))` | 实心三角 `'^'` | `'....'` |
+| 其余基线 | `#7B848F` | 点划线 `(0, (4, 1.5, 1, 1.5))` | 空心菱形 `'D'` | `'xxxx'` |
 
 - 任意两条数据序列的 ΔL\* < 15 时，必须同时改线型和标记，并且直接标注名称。
-- 颜色语义全文锁定：同一方法在所有图、表格着色和正文着色里用同一个 HEX。身份色和语义色不在同一张图里混用。
+- 颜色语义全文锁定：同一方法在所有图、表格着色和正文着色里用同一个 HEX。
 - 连续量用感知均匀的顺序色图（`viridis`、`cividis`）。有符号量（差分图、残差）用发散色图 `RdBu_r`，中心固定在 0（`vmin=-v, vmax=v`），色条刻度含 0。不用 `jet` 和 `rainbow`。
 - 自查：`pdftoppm -gray -r 200 -png fig.pdf gray` 看灰度；色弱用 Color Oracle 或 `colorspacious` 模拟。
 
@@ -271,23 +275,27 @@ def figsize(width="col", height=None, aspect=0.68):
     return (w, height if height is not None else w * aspect)
 
 
-# ---- 2. 色彩系统：色盲友好；主对比双色在灰度下亮度差 ΔL* = 25 ----
+# ---- 2. 色彩系统：全仓库只有这一套，蓝、橙各一组，其余全灰 ----
 C = {
-    "ours": "#004488",        # 主色：本文方法 / 条件 A
-    "base": "#D55E00",        # 对比色：关键基线 / 条件 B
-    "third": "#009988",       # 第 3 个身份色，只在必须时用
-    "accent": "#DDAA33",      # 强调色：高亮框、底带、图像上的标注；不用于细线和文字
-    "pos": "#009988",         # 语义色·正向（提升 / 成功）
-    "neg": "#CC3311",         # 语义色·负向（下降 / 失败）；不与 base 同图出现
+    "ours": "#1170AA",        # 蓝：本文方法 / 条件 A（L* 45）
+    "ours_soft": "#A3CCE9",   # 浅蓝：同一对象的次要部分
+    "base": "#C85200",        # 深橙：关键基线 / 条件 B 的线和文字（L* 50）
+    "base_fill": "#FC7D0B",   # 亮橙：条件 B 的大块填充（L* 66），不写字、不画细线
+    "base_soft": "#FFBC79",   # 浅橙：同一对象的次要部分
+    "third": "#57606C",       # 第 3 条序列用深灰，不加新颜色
+    "accent": "#FFBC79",      # 高亮底带、关键帧边框；不用于细线和文字
+    "pos": "#1170AA",         # 提升 / 成功：蓝，同时带 + 或 ▲
+    "neg": "#C85200",         # 下降 / 失败：橙，同时带 − 或 ▼
     "ink": "#222222",         # 文字、坐标轴
-    "gray_dark": "#595959",   # 次要文字、引线
-    "gray_mid": "#8C8C8C",    # 其他基线的数据标记、参照线
-    "gray_light": "#C8C8C8",  # 非主角柱体的填充
+    "gray_dark": "#57606C",   # 次要文字、引线
+    "gray_mid": "#7B848F",    # 其他基线的数据标记、参照线
+    "gray_light": "#C8D0D9",  # 非主角柱体的填充
     "grid": "#E6E6E6",        # 网格、底纹
 }
-# 用系列颜色写文字时换成这些加深色，保证与白底对比度 >= 4.5:1
-TEXT = {"ours": "#004488", "base": "#B85100", "third": "#00807A",
-        "pos": "#00807A", "neg": "#CC3311", "gray_mid": "#6B6B6B"}
+# 写文字用的颜色，与白底对比度都 >= 4.5:1
+TEXT = {"ours": "#1170AA", "base": "#C85200", "third": "#57606C",
+        "pos": "#1170AA", "neg": "#C85200", "gray_mid": "#57606C"}
+
 # 颜色、线型、标记、实心/空心同步变化；顺序固定：本文 → 关键基线 → 第 3 条 → 其余基线
 SERIES = [
     dict(key="ours", ls="-", marker="o", filled=True),
@@ -616,7 +624,9 @@ python figcheck.py --widths 3.487,7.140 figs/*.pdf paper.pdf   # 宽度 + 字体
 
 ### 7.1 参考图观察
 
-以下每张图都在 2026-12-24 打开原图看过，只记可迁移的语法。
+以下每张图都在 2026-12-24 打开原图看过，只记可迁移的构图。
+
+> **画图的主参考只有 Stanford REAL Lab（Shuran Song 组）**：表中的 UMI 和 Adaptive Compliance Policy。其他行只看构图，**颜色和字体一律用本仓库的**，不要每张图换一个组学。
 
 | 论文与图 | 图型 | 解决的论证痛点 | 可借鉴的语法 |
 | --- | --- | --- | --- |
@@ -680,66 +690,41 @@ python figcheck.py --widths 3.487,7.140 figs/*.pdf paper.pdf   # 宽度 + 字体
 - **骨架 A：`01 / 02 / 03` 三栏全包仪表盘**（`examples/demo_bento_triad.py`，对标 `Cosmos-Latent-Policy`、`T-Rex`）：左栏数据缩略图 + KPI 胶囊（约占 28% 宽），中栏冻结主干 → 本文唯一高亮网关 → 下游策略（约占 40%），右栏内嵌真坐标轴微柱图 + 真机缩略与交付清单（约占 30%）。适合“数据 + 模型 + 开源生态”三位一体的基础模型论文。
 - **骨架 B：顶/底多本体 Dock + 中央核心卡 + 底栏三联证据微卡**（`examples/demo_bento_dock.py`，对标 `Robota-RSI`、`Narcissus`、`ASPIRE`）：顶栏 6–10 帧等宽缩略图一行铺开跨本体广度；中段左右输入输出夹中央高亮主卡（配 `Pre-train > Consolidate > Post-train` 燕尾阶段条与代码药丸）；底栏 3–4 张带主色左竖杠的证据微卡，最后一张内嵌微柱图与倍率胶囊。适合通用框架、Harness、Sim-to-Real 进化系统。
 - **骨架 C：中央真机主场 + 左右极简量化微柱 + 底栏任务带**（`examples/demo_bento_hero.py`，对标 `PyRUA-Coder 1.0`）：中间放一张洁净真机工作台照 + 方法名 + 双胶囊核心卖点；左翼放 2 组效率/延迟微横柱并直标倍率（`26× fewer`、`16× faster`）；右翼放 2 组域内/零样本微竖柱；底栏 6–7 帧零样本真机任务条带。适合主打实时性、效率倍率或零样本跨硬件冲击力的系统论文。
-- **骨架 D：暖米灰具身大模型全景 Bento**（`examples/demo_bento_vla.py`，对标 Physical Intelligence `π0`、Stanford `OpenVLA / LIBERO` 及硅谷具身基础模型 Tech Report）：左列多源机器人数据栈 → 中上燕麦暖米灰 `Pre-Training` / `Post-Training` 双卡（极细虚线十字无外框分割，配可训练火焰/冻结雪花纯矢量状态标与 DPO 偏好对）→ 中下 `Evaluation` 内嵌 3 张圆顶无轴框微柱卡 → 右列纯白底跨本体硬件剪影卡 → 底栏 `Sim & Real` 四步部署时间轴（`t=0 → Grab → Move → Place ✔`）。适合 VLA 预训练 + 后训练对齐旗舰工作。
 
 五条硬性 Bento 规则：
 
-- **浅底细边卡片，禁粗黑框**：卡片底色 `#F6F7F9`、细边 `#DFE3E8`（0.6 pt）、圆角 0.07 in、卡片间距 0.08–0.12 in；用 `01/02/03` 编号徽章或标题前 `0.032 in` 主色短竖杠引导扫视，不靠加粗边框抢戏。
-- **单主色 + 旧方法灰化降噪**：全图仍严格遵守 1 个高饱和主色（`#004488`，只给本文核心模块、本文微柱、主增益胶囊）+ 灰阶；冻结模块用虚线框或雪花标，旧范式整体压浅灰。
-- **内嵌微柱必须是真坐标轴**：所有定量微图一律通过 `D.plot_axes` 创建真实 Matplotlib Axes 绘制，数值轴从 0 起、最多 2–4 根柱、柱顶直标数字、关掉多余边框与刻度，严禁手画假长度矩形。
-- **胶囊徽章克制使用**：每张证据微卡最多 1 个主色或浅底增益胶囊（如 `+10.9 pts`、`1.5× faster`、`zero-shot`），数字必须与正文和实验表逐位一致。
+- **浅底细边卡片，禁粗黑框与网页阴影**：卡片底色 `#F4F6F8`、细边 `0.6–0.9 pt`、强制 `box-shadow: none`；用 `01/02/03` 编号徽章或 `1px` 极细虚线十字分割引导扫视，不靠加粗黑框或阴影抢戏。
+- **单主色 + 旧方法灰化降噪**：全图只有 1 个高饱和主色（`#1170AA`）+ 灰阶；冻结模块用虚线框或雪花标，旧范式整体压浅灰。
+- **内嵌微柱必须按精确线性比例从 0 起**：所有定量微柱数值轴严格从 `0` 起、最多 2–4 根柱、柱顶直标数字、关掉上/右冗余边框。
+- **胶囊徽章克制使用**：每张证据微卡最多 1 个主色或浅底增益胶囊（如 `+20.0 pts`、`5.0× fewer strokes`），数字必须与正文和实验表逐位一致。
 - **Dock 条带统一裁切与角标**：多本体 / 多任务缩略图等宽等高，统一左上角深底白字 6.5 pt 短标签（1–2 词），不在小图上叠加长句。
 
-### 7.6 暖米灰大模型体系、三层莫兰迪语义框图与压暗轨迹叠加
+### 7.6 带照片的头图和框图：用 HTML/SVG 出图
 
-除经典的“白底灰边 + 单一深蓝主色”范式外，针对 **具身基础模型（Foundation-Model VLA）** 与 **多层级闭环长程操作顶刊论文（IEEE T-RO / RSS）**，`style_setup.py` 与 `schematic.py` 内置了三套北美旗舰实验室同源的高级视觉原语：
+图里有照片、短标签和自由排版时，用 [`html_svg/render_html_figure.py`](../html_svg/render_html_figure.py) 按 1:1 尺寸导出矢量 PDF，不在 Matplotlib 里用几何图形拼机械臂。
 
-#### 7.6.1 暖米灰具身大模型 Bento 体系（`S.OATMEAL_BENTO`）
+- 从 [`html_svg/starter.html`](../html_svg/starter.html) 开始，它只定好尺寸、字号和颜色变量，没有现成版式。
+- 分区用无描边的浅底，不加外框和阴影；图里只放短标签，解释放图注。
+- 彩色只给要比较的两样东西，其余用灰（第 2.2 节）。
+- 图标必须代表本文里的某样东西，用不上就不放。
+- **版式自己设计**：先写下这张图要让人记住的一句话，再决定放什么。不照着某一篇论文的图描，也不把别人的模块名换个词套进来。
 
-硅谷具身实验室（Physical Intelligence、Stanford、Berkeley 联署 Tech Report）之所以一眼区别于传统工科流程图，核心在于五项克制的平面设计语法（配套模板 [`examples/demo_bento_vla.py`](../examples/demo_bento_vla.py)）：
+### 7.7 配套模板与积木清单
 
-1. **现代几何无衬线字体栈 + 等宽代码字体**：正文标签统一采用干净的现代无衬线体（`Graphik` / `Inter` / `Helvetica Neue` / `Arial`，严禁混用 `Comic Sans` 等手写体）；张量偏好对或 API 标识切换等宽字体（`JetBrains Mono` / `Consolas` / `DejaVu Sans Mono`）。
-2. **燕麦暖米灰圆角容器与低饱和语义色板（`S.OATMEAL_BENTO`）**：
-   - 主卡片填燕麦暖米灰 `#EFECE4`、细边 `#D6D1C4`（0.6 pt，圆角 `0.09 in`），卡片内部的子图/指令框填浅象牙白 `#F8F6F1`（`inset_fc`），形成温润的双层纸感；
-   - 模块按功能角色赋低饱和粉彩色：丁香淡紫主干 `#E4D3EC`（描边 `#6D597A`）、蜂蜜琥珀动作专家/解码器 `#F6D280`（描边 `#B8841E`）、冷冻视觉编码器冷灰蓝 `#C5D6E2`（描边 `#5A7D95`）；全图最高明度反差留给**深鼠尾草青绿 `#3F7062`**（世界模型 / 本文后训练模块 / 主胜率柱），负向干扰或基线误差用低饱和珊瑚陶土红 `#D87A68`。
-3. **极细虚线无外框十字分割**：多阶段训练与评测并排时，绝不在最外围套粗黑大框，只用一纵一横两条 `0.75 pt` 暖灰虚线（`#C4BEB0`，`ls=(0, (3, 2))`）切分象限，卡片顶边挂居中悬浮圆角标题签。
-4. **纯矢量可训练/冻结状态标（`D.train_badge`）**：严禁在 Matplotlib 里直接渲染操作系统 Emoji 字体（`🔥` / `❄️` 在导出 PDF 时极易退化为缺字方框或触发 RAS 投稿系统拒收的 Type 3 位图字体）。一律调用 `D.train_badge(ax, x, y, mode="train"|"frozen")` 绘制双层 Bezier 矢量火焰或六枝矢量雪花，或传入 `label="Train"` / `"Frozen"` 自动生成矢量状态胶囊。
-5. **圆顶无轴框微柱评测卡（`D.rounded_bar_card`）**：去掉上、右、左三条坐标轴线（Despine），仅保留从 `0` 起的 **3 个干净 Y 轴刻度**（如 `0 / 45 / 90`）与极淡水平参考线；柱体采用底边直角、顶边等比圆角的矢量路径（画在英寸画布上，圆角绝不因坐标轴长宽比而拉伸变形），右上角放浅灰基准名，底部收拢单行紧凑色块图例。
+| 文件 | 引擎 | 图型 | 版面（in） |
+| --- | --- | --- | --- |
+| `html_svg/starter.html` | HTML/SVG | 空白起始页（尺寸、字号、颜色变量） | 单栏 3.487 × 2.20 |
+| `latex_templates/na_robotics_conference.tex` | LaTeX | 双栏论文骨架：每段一句提示，数字为 `XX`，图为占位框 | US Letter 双栏（252 / 516 pt） |
+| `examples/demo_bento_triad.py` | Matplotlib | 2026 Bento 骨架 A：`01 / 02 / 03` 三栏全包仪表盘 | 通栏 7.14 × 2.55 |
+| `examples/demo_bento_dock.py` | Matplotlib | 2026 Bento 骨架 B：顶栏多本体 Dock + 中央核心卡 + 底栏三联微卡 | 通栏 7.14 × 2.82 |
+| `examples/demo_bento_hero.py` | Matplotlib | 2026 Bento 骨架 C：中央真机主场 + 左右四联量化微柱 + 底栏任务带 | 通栏 7.14 × 2.76 |
+| `examples/demo_teaser.py` | Matplotlib | 头图（冲突型）：照片占位 → 线稿 → 反差曲线 | 通栏 7.14 × 2.25 |
+| `examples/demo_pipeline.py` | Matplotlib | 经典单主色系统框图加反馈回路 | 通栏 7.14 × 2.35 |
+| `examples/demo_filmstrip.py` | Matplotlib | 两行关键帧条带，下挂力曲线 | 通栏 7.14 × 3.05 |
+| `examples/demo_diagnostics.py` | Matplotlib | 胜负矩阵 + 失败模式堆叠条 | 通栏 7.14 × 2.05 |
+| `examples/demo_gallery.py` | Matplotlib | 哑铃图、阶梯柱、响应曲线、帕累托散点 | 通栏 7.14 × 2.25 |
 
-#### 7.6.2 三层莫兰迪语义色系统框图（`S.MORANDI_TIERS`）
-
-当系统横跨“高层 VLM 符号推理 + 中层空间可供性/碰撞规划桥接 + 底层 1 kHz 阻抗控制与闭环恢复”超过 7 个子模块时，单一主色容易让读者迷失层级。此时切换为 **三层莫兰迪语义色分区范式**（配套模板 [`examples/demo_semantic_arch.py`](../examples/demo_semantic_arch.py)）：
-
-- **三层高明度莫兰迪粉彩底区（`S.MORANDI_TIERS`）**：不画压迫感强的深色框，按架构职责将模块填入三套高明度粉彩语义色——`Agent Level` 蜜桃橘（底 `#FFF6F1`、块 `#FCE8DF`、边 `#E09F83`）、`Bridge Level` 鼠尾草绿（底 `#F3FAF4`、块 `#E4F2E6`、边 `#7BB284`）、`Robot Level` 天空蓝（底 `#F2F8FD`、块 `#E3EFFA`、边 `#7BAEDB`）。
-- **右下角显式层级色图例 + `① → ④` 彩色编号阶段箭头（`D.tier_legend`）**：在框图右下角固定开辟一块白底细边图例区，上半部分列出 `1 → 4` 四阶段彩色编号箭头（如 `1 State Graph Init`、`2 VLM Planning`、`3 Skill Execution`、`4 Verify & Recover`，用纯矢量圆圈加数字避免特殊字体缺字），下半部分列出三层语义色块钥匙，把复杂闭环画成建筑施工图般秩序井然的阅读动线。
-- **内嵌微缩概率先验曲线与等宽 JSON 状态块**：不要在框图里干写公式符号——在 `Bridge Level` 模块内部直接用 `ax.plot` + `ax.fill_between` 画出微缩双峰先验分布曲线 `p(a|s)` 并标出碰撞自由峰值点；在 `Agent Level` 状态图模块内嵌白底深边 `monospace` 等宽 JSON 代码块（如 `{"obj": "red_mug", "pose": [0.42,-0.15], "state": "verified"}`），让审稿人不翻正文即看懂数据结构与先验物理直觉。
-
-#### 7.6.3 压暗真机底图叠荧光轨迹 + 定量胶囊（`D.trajectory_overlay`）
-
-展示后训练对齐（如 DPO / RL）或闭环纠偏对真机动作质量的改善时，拒绝“干放两张静态截图”，改用 **Berkeley / Stanford 经典高对比轨迹叠加画法**（见 [`examples/demo_semantic_arch.py`](../examples/demo_semantic_arch.py) 右栏）：
-
-- **背景压暗 35%（`dim=0.35`）**：将实拍真机照片整体乘 `0.65` 压暗，主动压低实验室背景杂物、线缆与反光干扰，确保前景轨迹达到最高视觉信噪比；对比组必须共用同一机位与同一压暗比例。
-- **时间渐变荧光轨迹（紫 → 青 → 黄）**：将末端二维投影轨迹按弧长重采样后，沿时间映射为 `电光紫 (#7029A3) → 荧光青 (#21B8BD) → 柠檬黄 (#FAE838)` 连续渐变线（底层垫一条 `2.3 pt` 半透明暗描边防浅色背景撞色），一眼看出何处停顿、何处折返抖动。
-- **起止锚点与右上角定量胶囊**：起点标蓝底白边圆点 + `START` 白底胶囊；基线失败终点标白底红叉 `✕` + `END`，本文成功终点标白底绿五角星 `★` + `END`；面板右上角打一颗**黑底黄边黄字高对比定量胶囊**（如基线 `Strokes: 40` 反复试探抖动 vs. 本文 `Strokes: 8` 一气呵成），让定性真机图瞬间具备定量杀伤力。
-
-### 7.7 配套模板与积木
-
-| 文件 | 图型 | 版面（in） |
-| --- | --- | --- |
-| `examples/demo_bento_triad.py` | 2026 Bento 骨架 A：`01 / 02 / 03` 三栏全包仪表盘 | 通栏 7.14 × 2.55 |
-| `examples/demo_bento_dock.py` | 2026 Bento 骨架 B：顶栏多本体 Dock + 中央核心卡 + 底栏三联微卡 | 通栏 7.14 × 2.82 |
-| `examples/demo_bento_hero.py` | 2026 Bento 骨架 C：中央真机主场 + 左右四联量化微柱 + 底栏任务带 | 通栏 7.14 × 2.76 |
-| `examples/demo_bento_vla.py` | 2026 Bento 骨架 D：暖米灰具身大模型全景卡（火焰/雪花矢量标 + 圆顶微柱 + 部署时间轴） | 通栏 7.14 × 3.52 |
-| `examples/demo_semantic_arch.py` | 顶刊三层莫兰迪语义色系统框图（JSON 块 + 微缩先验 + 显式图例）+ 压暗轨迹定量对比 | 通栏 7.14 × 2.96 |
-| `examples/demo_teaser.py` | 头图（冲突型）：照片 → 线稿 → 反差曲线 | 通栏 7.14 × 2.25 |
-| `examples/demo_pipeline.py` | 系统框图加反馈回路 | 通栏 7.14 × 2.35 |
-| `examples/demo_filmstrip.py` | 两行关键帧条带，下挂力曲线 | 通栏 7.14 × 3.05 |
-| `examples/demo_diagnostics.py` | 胜负矩阵 + 失败模式堆叠条 | 通栏 7.14 × 2.05 |
-| `examples/demo_gallery.py` | 哑铃图、阶梯柱、响应曲线、帕累托散点 | 通栏 7.14 × 2.25 |
-
-模板里的照片位是灰色或合成像素占位，数据是示例。十个模板合起来覆盖第 1 节与 7.6 节的全部主流图型。
-
-`schematic.py` 提供非数据图的积木，全部画在“英寸画布”上：坐标单位就是印刷英寸，方框高 0.34 印出来就是 0.34 in。
+`schematic.py` 提供纯 Matplotlib 示意图与 Bento 的基础积木，全部画在“英寸画布”上：
 
 | 函数 | 作用 |
 | --- | --- |
@@ -749,11 +734,7 @@ python figcheck.py --widths 3.487,7.140 figs/*.pdf paper.pdf   # 宽度 + 字体
 | `D.pill_tag(ax, x, y, text, role)` | 圆角胶囊徽章（KPI、倍率增益、状态标签或等宽代码 API 药丸） |
 | `D.stage_chevrons(ax, x, y, w, h, labels, active)` | 横向互锁燕尾阶段条，`active` 阶段主色高亮 |
 | `D.dock_strip(ax, x, y, w, h, tags, title, note)` | 顶/底多本体或多任务等宽缩略图 Dock 条带 |
-| `D.train_badge(ax, x, y, mode, label)` | 纯矢量可训练双层火焰（`"train"`）/ 冻结六枝雪花（`"frozen"`）状态标或胶囊，零 Type 3 风险 |
-| `D.rounded_bar_card(ax, x, y, w, h, groups, values, ...)` | 无轴框圆顶微柱评测卡：3 个干净 Y 轴刻度、等比圆顶柱体、右上角基准签与底部紧凑图例 |
-| `D.tier_legend(ax, x, y, w, h, tiers, phases)` | 右下角显式三层莫兰迪语义色图例 + `① → ④` 彩色编号阶段箭头图例 |
-| `D.trajectory_overlay(ax, x, y, w, h, points, strokes_text, ...)` | 35% 压暗场景底图 + 紫→青→黄时间渐变轨迹 + `START`/`END` 矢量标记 + 右上角黑底黄字定量胶囊 |
-| `D.box(ax, x, y, w, h, text, role)` | 圆角方框；`role` 支持 `plain`、`new`、`soft`、`data`、`ghost`，以及 `lilac`、`amber`、`world`、`slate`、`agent`、`bridge`、`robot` |
+| `D.box(ax, x, y, w, h, text, role)` | 圆角方框；`role` 支持 `plain`、`new`、`soft`、`data`、`ghost` |
 | `D.container(ax, x, y, w, h, title)` | 浅底色分组容器 |
 | `D.arrow(ax, p0, p1, text)`、`D.route(ax, points, text)` | 直线箭头；折线箭头，用于直角走线和反馈回路 |
 | `D.pills(ax, x, y, n, color)` | 一排 token 药丸 |
@@ -787,124 +768,33 @@ S.save(fig, "figs/fig2_pipeline.pdf", strict=True, min_pt=6.0)
 - 照片按“最终印刷英寸 × 300”准备像素。
 - 导出 PDF 并嵌入字体，同样用 `pdffonts` 和 `figcheck.py --widths` 检查。
 
-## 8. 配套三线表与北美四段式引言修辞模板
+## 8. 表格
 
-顶会与顶刊（RSS / CoRL / IEEE T-RO / ICRA）的图表冲击力必须与**无心智负担的增益三线表**及**锋利的北美漏斗式引言**咬合。下面两套模板与 `S.OATMEAL_BENTO` 色板严格同源，可直接复制进论文工程。
-
-### 8.1 三线表底栏 `(Improvement)` 浅绿增益行 LaTeX 模板
-
-核心语法：
-- 全表零竖线（`booktabs`），按任务分布（In-Domain vs. Unseen OOD）用极浅暖灰 `#F8F6F1` 弱分组；
-- 表尾汇报 `Average` 与 `Average (Unseen)` 后，紧跟一行**浅薄荷青绿底色（`#DCEBE6`，与 `OATMEAL_BENTO["world_soft"]` 同色）的 `(Improvement)` 差值行**，替审稿人算好相对于最强基线的净增百分点（`+15.0` / `+16.1`）；
-- 表注中对未见干扰物或关键评测条件用低饱和珊瑚陶土红（`#C95B48`）语义高亮。
+用 `booktabs` 三线表：不加竖线，不铺彩色底；本文那一行垫浅灰 `#EBEBEB`；最优加粗，次优下划线；列名写单位和方向；同一列小数位数一致。
 
 ```latex
-% 导言区需加载：\usepackage{booktabs, multirow, array}
-%               \usepackage[table]{xcolor}
-\definecolor{oatmealRow}{HTML}{F8F6F1}
-\definecolor{gainMint}{HTML}{DCEBE6}
-\definecolor{gainText}{HTML}{275347}
-\definecolor{coralNote}{HTML}{C95B48}
+% 导言区：\usepackage{booktabs, tabularx, array}  \usepackage[table]{xcolor}
+\definecolor{oursgray}{HTML}{EBEBEB}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
 
-\begin{table*}[t]
+\begin{table}[t]
   \centering
-  \caption{%
-    Real-robot manipulation success rates (\%) across seen tasks and unseen
-    distractor scenes (\textcolor{coralNote}{\texttt{[apple, soda\_can, mug]}}
-    placed within $12\,\mathrm{cm}$ of the target; $20$ trials per task).
-    The bottom row highlights absolute gains over the strongest baseline.%
-  }
-  \label{tab:real_eval}
-  \setlength{\tabcolsep}{6.5pt}
-  \renewcommand{\arraystretch}{1.15}
-  \begin{tabular}{@{}l ccc ccc cc@{}}
+  \caption{\textbf{One-sentence conclusion.} Metric, unit, number of trials.}
+  \small
+  \begin{tabularx}{\columnwidth}{lYYY}
     \toprule
-    \multirow{2}{*}{\textbf{Method}}
-      & \multicolumn{3}{c}{\textbf{In-Domain Tasks (\%) $\uparrow$}}
-      & \multicolumn{3}{c}{\textbf{Unseen Clutter \& OOD (\%) $\uparrow$}}
-      & \multicolumn{2}{c}{\textbf{Summary (\%) $\uparrow$}} \\
-    \cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(l){8-9}
-      & Pick-Can & Stack-Cup & Insert-Peg
-      & Clutter-Sort & Unseen-Bowl & Deform-Cloth
-      & \textbf{Avg.} & \textbf{Avg. (Unseen)} \\
+    Method & Metric 1 $\uparrow$ & Metric 2 $\downarrow$ & Metric 3 $\uparrow$ \\
     \midrule
-    $\pi_0$ (Zero-Shot)        & 55.0 & 40.0 & 30.0 & 35.0 & 30.0 & 25.0 & 35.8 & 30.0 \\
-    OpenVLA-SFT                & 70.0 & 60.0 & 45.0 & 50.0 & 45.0 & 40.0 & 51.7 & 45.0 \\
-    \rowcolor{oatmealRow}
-    VLA-Flow (Strongest Base)  & 75.0 & 65.0 & 55.0 & 55.0 & 55.0 & 45.0 & 58.3 & 51.7 \\
-    \midrule
-    \textbf{Ours (w/o DPO)}    & 80.0 & 75.0 & 65.0 & 65.0 & 65.0 & 55.0 & 67.5 & 61.7 \\
-    \textbf{Ours (Full)}       & \textbf{90.0} & \textbf{80.0} & \textbf{75.0}
-                               & \textbf{75.0} & \textbf{70.0} & \textbf{60.0}
-                               & \textbf{75.0} & \textbf{68.3} \\
-    \rowcolor{gainMint}
-    \textcolor{gainText}{\textbf{\textit{(Improvement vs.\ Best Base)}}}
-      & \textcolor{gainText}{\textbf{+15.0}}
-      & \textcolor{gainText}{\textbf{+15.0}}
-      & \textcolor{gainText}{\textbf{+20.0}}
-      & \textcolor{gainText}{\textbf{+20.0}}
-      & \textcolor{gainText}{\textbf{+15.0}}
-      & \textcolor{gainText}{\textbf{+15.0}}
-      & \textcolor{gainText}{\textbf{+16.7}}
-      & \textcolor{gainText}{\textbf{+16.6}} \\
+    Baseline A & XX & XX & XX \\
+    Baseline B & \underline{XX} & \underline{XX} & XX \\
+    \rowcolor{oursgray}
+    \textbf{Ours} & \textbf{XX} & \textbf{XX} & \textbf{XX} \\
     \bottomrule
-  \end{tabular}
-\end{table*}
+  \end{tabularx}
+\end{table}
 ```
 
-### 8.2 北美四段式引言「二元困境 → 斜体核心科学问题」英文修辞模板
-
-Stanford / UC Berkeley / CMU / MIT 机器人论文在 `1. Introduction` 中极少罗列零散缺点，而是严格遵守 **“主流红利 → 尖锐二元结构性矛盾 → 段尾全句斜体核心科学问题（Italicized Core Question）→ 正交破局机制”** 的四段式漏斗节奏：
-
-1. **Paragraph 1（肯定主流范式红利，锚定大舞台）**：用 3–4 句肯定大规模预训练 VLA 或世界模型带来的跨场景泛化红利，迅速把读者带入高价值问题域。
-2. **Paragraph 2（切出二元结构性困境 + 段尾全句斜体核心科学问题）**：不写“Method A is slow, Method B needs tuning”这类流水账，而是立起两派路线之间的**根本性张力（Fundamental Tension / Dilemma）**，并在段尾用**整句斜体**抛出全文唯一的科学锚点。
-3. **Paragraph 3（`To bridge this divide, we propose [System]...`）**：用明确的边界定位词（如 *a plug-and-play test-time scaling framework* / *a bi-level operational graph* / *reward-aligned post-training*）亮出方法名，以 `First, ... Second, ...` 拆成 2–3 个正交技术支柱（与 `Fig. 1 / Fig. 2` 模块一一对应），段尾直接报出核心真机增益数字。
-4. **Paragraph 4（紧凑三点贡献闭环）**：分别对应“新表征/框架”“新算法/闭环机制”“跨本体/未见场景真机实证与开源”。
-
-可直接套用的英文句式骨架：
-
-```latex
-% --- Paragraph 1: Mainstream Dividend & Grand Promise ---
-Vision-language-action (VLA) models pre-trained on internet-scale multimodal corpora
-and cross-embodiment robot trajectories have emerged as a promising generalist paradigm
-for open-world manipulation~\cite{...}. By mapping raw visual observations and natural-language
-instructions directly to continuous motor chunks, recent foundation policies demonstrate
-remarkable semantic generalization across diverse objects and tabletop scenes.
-
-% --- Paragraph 2: Sharp Binary Dilemma -> Italicized Core Question ---
-Despite this progress, deploying generalist policies in long-horizon, contact-rich tasks
-exposes a fundamental structural dilemma between \emph{semantic adaptability} and
-\emph{closed-loop physical precision}. On one hand, end-to-end reactive VLAs rely purely on
-imitation of demonstration distributions; lacking lookahead physical verification, they
-accumulate compounding drift and exhibit errant zig-zag retries under unseen clutter.
-On the other hand, classical hierarchical task-and-motion planners enforce strict geometric
-constraints, yet remain brittle to open-world perceptual ambiguity and fail to recover once
-contact slip invalidates symbolic preconditions.
-\emph{This dilemma raises a core question: How can we endow generalist manipulation policies
-with structured spatial priors and closed-loop physical verification at execution time without
-sacrificing their zero-shot open-world generality?}
-
-% --- Paragraph 3: "To bridge this divide..." + Orthogonal Pillars + Headline Metric ---
-To bridge this divide, we propose \textbf{\textsc{SystemName}}, a [bi-level operational /
-reward-aligned post-training] framework that couples high-level multimodal reasoning with
-verified low-level manipulation control (Fig.~\ref{fig:overview}).
-\textbf{First}, at the representation level, we introduce [...Module A...], transforming raw
-RGB-D observations into a compact semantic-operational state graph that grounds VLM planning
-in actionable 3D affordances.
-\textbf{Second}, at the execution bridge, we design [...Module B...], leveraging [world-model
-preference rollouts / multimodal affordance priors] to prune collision-prone action modes and
-trigger autonomous failure recovery.
-Across [N] real-world manipulation tasks spanning seen benchmarks and unseen clutter,
-\textsc{SystemName} improves average success rate by \textbf{+16.6 percentage points} over the
-strongest VLA baseline while reducing corrective gripper strokes by \textbf{5.0$\times$}.
-
-% --- Paragraph 4: Three Orthogonal Contributions ---
-In summary, our contributions are threefold:
-(1) a [framework/representation] that unifies [...];
-(2) a [training/inference mechanism] that enables [...]; and
-(3) extensive simulation and real-robot evaluations across [M] embodiments, with code,
-checkpoints, and hardware interfaces released at \url{https://...}.
-```
+消融表每行写"去掉什么"，再给和完整方法的差值。例子见 [`latex_templates/na_robotics_conference.tex`](../latex_templates/na_robotics_conference.tex)。
 
 ## 附：拿到具体论文的脚本或成图后的审查流程
 
@@ -947,7 +837,7 @@ checkpoints, and hardware interfaces released at \url{https://...}.
 本文档里实跑验证过的内容（Python 3.13、Matplotlib 3.11.2）：
 
 - `style_setup.py` 与 `figcheck.py` 全部代码；Type 3 与 TrueType 的对比；1:1 引入 LaTeX 后的缩放比；`bbox_inches="tight"` 造成的宽度差异；`imshow` 的重采样行为。
-- 色板的亮度、对比度和色觉模拟色差，用 `colorspacious` 计算。色值选自常见的色盲友好色板，出处未逐一核对，性质以这里的实测为准。
+- 色板的亮度、对比度和色觉模拟色差，2026-12-27 用 `colorspacious` 重新计算。六个色值从 Vision in Action 的 PDF 里直接读出；深橙、深灰和三个底色是自己加的。参考统计见 [`figure-and-abstract-stats.md`](figure-and-abstract-stats.md)。
 
 没有核实的内容：
 

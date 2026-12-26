@@ -2,6 +2,8 @@
 
 规范第 7.1 节用到的参考图原图，按图型存放。只收录在 arXiv 上以 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 发布的论文；每张图下面写明作者、出处、许可和改动。
 
+> **主参考只有 Adaptive Compliance Policy（Stanford REAL Lab，Shuran Song 组）**。其余论文来自不同的组，只看构图和标注，**颜色和字体不要学**，一律用本仓库的唯一色板。
+
 这些图的版权归各自作者所有，这里按 CC BY 4.0 的署名要求转载，用于学习构图、层级和标注逻辑。许可信息于 2026-12-24 至 2026-12-25 取自各论文的 arXiv 摘要页，对应下面标注的版本。
 
 重新下载：`python refs/fetch_refs.py`。
